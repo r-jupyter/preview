@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Installs the components of pins.txt into the pixi environment, in order,
 # from their source at the pinned commit. A component already installed at
-# its commit is skipped, so running it again is quick.
+# its commit, with the same R and Python, is skipped, so running it again is
+# quick; a new R or Python, as after `pixi update`, rebuilds everything.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -11,6 +12,9 @@ source "$root/scripts/pins.sh"
 build="$root/.build"
 stamps="$CONDA_PREFIX/share/r-jupyter-preview"
 mkdir -p "$build" "$stamps"
+
+# What the components are built with: a change rebuilds them.
+toolchain="R $(Rscript -e 'cat(format(getRversion()))'), Python $(python -c 'import platform; print(platform.python_version())')"
 
 step() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
 
@@ -50,14 +54,14 @@ install_extension() {
 pins | while read -r kind repo commit; do
     name="${repo#*/}"
     stamp="$stamps/$name"
-    if [[ -f "$stamp" && "$(cat "$stamp")" == "$commit" ]]; then
+    if [[ -f "$stamp" && "$(cat "$stamp")" == "$commit $toolchain" ]]; then
         echo "$name: installed at ${commit:0:7}"
         continue
     fi
     step "$name at ${commit:0:7}"
     src="$(fetch "$repo" "$commit")"
     "install_$kind" "$src"
-    echo "$commit" > "$stamp"
+    echo "$commit $toolchain" > "$stamp"
 done
 
 step "Ready: pixi run preview"
