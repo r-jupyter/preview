@@ -9,20 +9,82 @@ that shows them.
 Released versions will have a demo of their own. This is for what comes
 next: it changes when the repositories do, and may break.
 
-## Try it
+## Run it with pixi
 
-You need [pixi](https://pixi.sh), on macOS or Linux. It installs everything
-else, compilers included, in this folder only.
+[pixi](https://pixi.sh) installs everything the preview needs, R,
+JupyterLab, compilers and Node.js included, inside this folder. You need
+nothing else, on macOS (Apple silicon or Intel) or Linux (x86-64). Windows
+isn't supported yet.
+
+### 1. Install pixi
+
+If `pixi --version` doesn't print a version:
+
+```bash
+curl -fsSL https://pixi.sh/install.sh | sh
+```
+
+or, with Homebrew, `brew install pixi`. Then open a new terminal, so that
+`pixi` is on your `PATH`. Other ways: [pixi's installation
+page](https://pixi.sh/latest/installation/).
+
+### 2. Get the preview
 
 ```bash
 git clone https://github.com/r-jupyter/preview
 cd preview
+```
+
+### 3. Run it
+
+```bash
 pixi run preview
 ```
 
-The first run builds xeus-r and the extensions, which takes a few minutes.
-Then JupyterLab opens `preview.ipynb`: run its cells, and watch the status
-bar and the notifications as much as the cells.
+The first time, this:
+
+1. installs R, JupyterLab and the build tools into `.pixi/`;
+2. builds xeus-r from source, and installs the R packages and the
+   JupyterLab extensions at the commits in [pins.txt](pins.txt);
+3. starts JupyterLab, and opens `preview.ipynb` in your browser.
+
+It takes a few minutes, mostly building xeus-r. The next times, it starts
+JupyterLab right away.
+
+In the notebook, run the cells one by one (<kbd>Shift</kbd>+<kbd>Enter</kbd>),
+and watch the notifications, at the bottom right, and the status bar, at the
+bottom of the window, as much as the cells' outputs. **Run All** works too, and
+stops at the error at the end, on purpose.
+
+### 4. Stop it
+
+In JupyterLab, **File › Shut Down**, or press <kbd>Ctrl</kbd>+<kbd>C</kbd>
+twice in the terminal.
+
+### The tasks
+
+| Command | What it does |
+| --- | --- |
+| `pixi run preview` | Installs what is missing, then opens the notebook in JupyterLab |
+| `pixi run setup` | Installs what is missing, or changed in `pins.txt`, and stops there |
+| `pixi run check` | Runs the notebook without a browser, and checks the result |
+| `pixi run ui-check` | Runs the notebook in JupyterLab, with Playwright |
+| `pixi run media` | Takes the README's screenshots again |
+| `pixi task list` | Lists them |
+
+### If something goes wrong
+
+- `pixi run setup` prints each step: the last one before the error says
+  which component failed.
+- To start over, delete what the preview installed, and run it again:
+
+  ```bash
+  rm -rf .pixi .jupyter .build
+  pixi run preview
+  ```
+
+- Please [open an issue](https://github.com/r-jupyter/preview/issues), with
+  your system and the output of `pixi run setup`.
 
 ## What it has
 
