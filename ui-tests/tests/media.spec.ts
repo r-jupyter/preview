@@ -86,8 +86,15 @@ test('@media the preview notebook', async ({ page, tmpPath }) => {
   await page.locator('#jp-main-statusbar').getByText('Idle').waitFor();
   // What works in this notebook.
   await run(page, 'library(jupyter)');
-  await scrollTo(page, 'library(jupyter)');
   await run(page, 'jupyter_sitrep()');
+  // Once both outputs are there, from the startup message down: with its
+  // cell active, so that JupyterLab doesn't scroll back to the sitrep's.
+  const attached = await cellIndex(page, 'library(jupyter)');
+  await page.notebook.selectCells(attached);
+  await cell(page, attached).evaluate(node =>
+    node.scrollIntoView({ block: 'start' })
+  );
+  await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(DOCS, 'sitrep.png') });
 
   // Notifications.

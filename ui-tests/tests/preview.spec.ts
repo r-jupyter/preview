@@ -66,12 +66,15 @@ test('the preview notebook', async ({ page, tmpPath }) => {
   // JupyterLab told the kernel what its extensions speak: library(jupyter)
   // and jupyter_sitrep() check each feature with it.
   const attached = await run(page, 'library(jupyter)');
-  await expect(attached.locator('.jp-OutputArea-output')).toContainText(
-    'In this notebook'
-  );
+  await expect(attached.locator('.r-jupyter-report')).toBeVisible();
+  for (const feature of FEATURES) {
+    await expect(attached.locator('.r-jupyter-report')).toContainText(
+      `✔ ${feature}`
+    );
+  }
   const sitrep = await run(page, 'jupyter_sitrep()');
   for (const feature of FEATURES) {
-    await expect(sitrep.locator('.jp-OutputArea-output')).toContainText(
+    await expect(sitrep.locator('.r-jupyter-report')).toContainText(
       `✔ ${feature}: `
     );
   }
