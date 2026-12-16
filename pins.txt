@@ -4,10 +4,10 @@
 #
 # kind      repository                                  commit
 kernel      jupyter-xeus/xeus-r                         df115b0bac9159cef3091c0bf4eb7cdefcb7988a
-r           r-jupyter/hera                              98ae215c2f5bfd51e26fcf8d59d073b6b2efa324
-r           r-jupyter/jupyter.notifications             f10039a284332d0eefa2361191f4003949a7c56d
-r           r-jupyter/jupyter.statusbar                 bbeb48c4663e2cfabdb50bea016f76201c0f84b9
-r           r-jupyter/jupyter                           212d0e5b3b7b85a5b2bd7ebfb8d3fc45eb781442
+r           r-jupyter/hera                              f87197e75d54e557105201335d9c11d391b1ce51
+r           r-jupyter/jupyter.notifications             d57525ecaa296e64ecc06aa2d337389e41750bf6
+r           r-jupyter/jupyter.statusbar                 367fd5904cf64eb3a72b3a20c66e89c4bb272c5b
+r           r-jupyter/jupyter                           2bf8adb2d35947b499a4e2ead38f73cc168435bd
 extension   r-jupyter/jupyterlab-frontend-capabilities  b499415c3d9b55fb2977be3f7158437835f9dcca
 extension   r-jupyter/jupyterlab-r-errors               9fcdcb91670ab4b4065e2fbeaed79e9fa9ac732a
 extension   r-jupyter/jupyterlab-r-notifications        b5fbf8ddd92602638028401bd3de83cb809fab53
