@@ -10,4 +10,5 @@ if [[ -n "${PLAYWRIGHT_WITH_DEPS:-}" ]]; then
 else
     jlpm playwright install chromium --only-shell
 fi
-jlpm playwright test "$@"
+# The README's media are `pixi run media`.
+jlpm playwright test --grep-invert @media "$@"

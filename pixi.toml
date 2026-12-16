@@ -50,4 +50,5 @@ setup = { cmd = "bash scripts/setup.sh", description = "Build xeus-r, install th
 preview = { cmd = "jupyter lab preview.ipynb", depends-on = ["setup"], description = "Open the preview notebook in JupyterLab" }
 check = { cmd = "bash scripts/check.sh", depends-on = ["setup"], description = "Run the preview notebook, and check that everything is installed" }
 ui-check = { cmd = "bash scripts/ui-check.sh", depends-on = ["setup"], description = "Run the preview notebook in JupyterLab, with Playwright" }
+media = { cmd = "bash scripts/media.sh", depends-on = ["setup"], description = "Take the screenshots of the README, in docs/" }
 pin = { cmd = "bash scripts/pin.sh", description = "Pin the current main branch of each repository" }

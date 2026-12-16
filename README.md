@@ -33,6 +33,40 @@ bar and the notifications as much as the cells.
 | Status bar items | [jupyter.statusbar](https://github.com/r-jupyter/jupyter.statusbar) | [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar) |
 | What the frontend supports | [hera](https://github.com/r-jupyter/hera) | [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities) |
 
+### What JupyterLab tells R
+
+When a notebook connects, JupyterLab tells the kernel which protocols its
+extensions speak, and R packages read it with hera:
+
+![The protocols JupyterLab announced, listed from R](docs/capabilities.png)
+
+### Notifications
+
+`notify()` and its variants show JupyterLab notifications, outside the
+cell, and a notification can show progress while the code runs:
+
+![Notifications sent from R](docs/notifications.png)
+
+### The status bar
+
+`status_item()` puts a text in JupyterLab's status bar, and updates it while
+the cell runs, here at "Simulating: 40%", bottom right:
+
+![A status item updated while the cell runs](docs/statusbar.png)
+
+A page opened later, here a second browser tab, gets the items already
+shown:
+
+![The same item on a page opened later](docs/statusbar-other-page.png)
+
+The status items are outlined in orange in these screenshots only.
+
+### Errors
+
+An R error shows as a panel, with its chained causes and the backtrace:
+
+![An R error with its cause and backtrace](docs/error.png)
+
 Each comes from its repository, at the commit in [pins.txt](pins.txt).
 Widgets, htmlwidgets and progress bars come later:
 [#1](https://github.com/r-jupyter/preview/issues/1).
@@ -80,6 +114,8 @@ runs it in JupyterLab, with [Playwright](https://playwright.dev), and checks
 what each feature shows there: what the frontend tells the kernel, the
 notifications, the status bar, also on a page opened later, and the error
 panel.
+
+`pixi run media` takes the screenshots above again, the same way.
 
 CI runs both on Linux and macOS, with the pinned commits and with the main
 branches, each week and on each change: it is where the repositories are

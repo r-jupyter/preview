@@ -17,6 +17,9 @@ versions will have their own demo; this repository is not it.
 - `ui-tests/tests/preview.spec.ts`: the notebook in JupyterLab, cell by
   cell, and what each feature shows there.
 - `preview.ipynb`: the tour, in R, one section per feature.
+- `docs/`: the README's screenshots, taken by `pixi run media`
+  (`ui-tests/tests/media.spec.ts`). Take them again when the notebook or
+  what it shows changes. Screenshots, not GIFs.
 
 ## Rules
 
