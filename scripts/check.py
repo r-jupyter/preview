@@ -95,10 +95,15 @@ for cell in code:
 # Headless, no frontend announces anything: the sitrep says so, and lists
 # the features of the R packages.
 sitrep = next((c for c in code if c.source.startswith("jupyter_sitrep()")), None)
-text = "".join(
-    o.get("text", "") for o in (sitrep.get("outputs", []) if sitrep else [])
-    if o.output_type == "stream"
+results = [
+    o for o in (sitrep.get("outputs", []) if sitrep else [])
+    if o.output_type == "execute_result"
+]
+check(
+    any("text/html" in o.get("data", {}) for o in results),
+    "jupyter_sitrep() shows as HTML",
 )
+text = "".join(o.get("data", {}).get("text/plain", "") for o in results)
 check("R is running in the xeus-r kernel" in text, "jupyter_sitrep() finds the kernel")
 for feature in ["Errors", "Notifications", "Status bar"]:
     check(f"{feature}: " in text, f"jupyter_sitrep() lists {feature}")
