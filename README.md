@@ -136,8 +136,10 @@ An R error shows as a panel, with its chained causes and the backtrace:
 ![An R error with its cause and backtrace](docs/error.png)
 
 Each comes from its repository, at the commit in [pins.txt](pins.txt).
-Widgets, htmlwidgets and progress bars come later:
-[#1](https://github.com/r-jupyter/preview/issues/1).
+More features come later: htmlwidgets
+([#4](https://github.com/r-jupyter/preview/issues/4)), Jupyter widgets
+([#5](https://github.com/r-jupyter/preview/issues/5)) and progress
+([#6](https://github.com/r-jupyter/preview/issues/6)).
 
 ## Keep it current
 
