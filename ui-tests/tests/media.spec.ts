@@ -84,16 +84,15 @@ test('@media the preview notebook', async ({ page, tmpPath }) => {
     )
   );
   await page.locator('#jp-main-statusbar').getByText('Idle').waitFor();
-  await run(page, 'library(jupyter.notifications)');
-
-  // What the frontend supports.
-  await scrollTo(page, 'library(jupyter.notifications)');
-  await run(page, 'announced <-');
-  await run(page, 'hera::frontend_has');
-  await page.screenshot({ path: path.join(DOCS, 'capabilities.png') });
+  // What works in this notebook.
+  await run(page, 'library(jupyter)');
+  await scrollTo(page, 'library(jupyter)');
+  await run(page, 'jupyter_sitrep()');
+  await page.screenshot({ path: path.join(DOCS, 'sitrep.png') });
 
   // Notifications.
-  await scrollTo(page, 'hera::frontend_has');
+  await run(page, 'frontend_has(');
+  await scrollTo(page, 'frontend_has(');
   await run(page, 'notify("Hello from R"');
   await run(page, 'notify_info(');
   await run(page, 'n <- notify_progress(');

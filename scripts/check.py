@@ -5,6 +5,7 @@ structure the errors extension shows. Writes the notebook it ran to
 .build/preview.ipynb."""
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -44,6 +45,24 @@ for name in [
     line = next((l for l in listing.splitlines() if name + " " in l), "")
     check("enabled" in line and "OK" in line, f"{name} is enabled")
 
+# jupyterlab-r, the metapackage of the extensions, lists those the preview
+# installs.
+from importlib.metadata import PackageNotFoundError, requires, version
+
+try:
+    required = [
+        re.split(r"[<>=!~ ;\[]", r, maxsplit=1)[0] for r in requires("jupyterlab-r")
+    ]
+    missing = []
+    for name in required:
+        try:
+            version(name)
+        except PackageNotFoundError:
+            missing.append(name)
+    check(not missing, f"jupyterlab-r's extensions are installed {missing or ''}".strip())
+except PackageNotFoundError:
+    check(False, "jupyterlab-r is installed")
+
 notebook = nbformat.read(root / "preview.ipynb", as_version=4)
 # Without JupyterLab, no errors extension asks the kernel for the structure
 # of errors: the option asks for it instead.
@@ -72,6 +91,17 @@ for cell in code:
     expected = "raises-exception" in cell.metadata.get("tags", [])
     first = cell.source.splitlines()[0] if cell.source else ""
     check(bool(errors) == expected, f"{'fails' if expected else 'runs'}: {first}")
+
+# Headless, no frontend announces anything: the sitrep says so, and lists
+# the features of the R packages.
+sitrep = next((c for c in code if c.source.startswith("jupyter_sitrep()")), None)
+text = "".join(
+    o.get("text", "") for o in (sitrep.get("outputs", []) if sitrep else [])
+    if o.output_type == "stream"
+)
+check("R is running in the xeus-r kernel" in text, "jupyter_sitrep() finds the kernel")
+for feature in ["Errors", "Notifications", "Status bar"]:
+    check(f"{feature}: " in text, f"jupyter_sitrep() lists {feature}")
 
 last = code[-1].get("outputs", [])
 structured = [o for o in last if "application/vnd.r-jupyter.error+json" in o.get("data", {})]

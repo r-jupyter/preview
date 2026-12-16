@@ -3,11 +3,13 @@
 # `pixi run pin` writes the commit of each main branch here.
 #
 # kind      repository                                  commit
-kernel      jupyter-xeus/xeus-r                         200844d634c6566029109d17f45bb9fe56b01f45
+kernel      jupyter-xeus/xeus-r                         790f20325fa8b1956e728907e9d9f2ce6552833c
 r           r-jupyter/hera                              98ae215c2f5bfd51e26fcf8d59d073b6b2efa324
 r           r-jupyter/jupyter.notifications             f10039a284332d0eefa2361191f4003949a7c56d
 r           r-jupyter/jupyter.statusbar                 bbeb48c4663e2cfabdb50bea016f76201c0f84b9
+r           r-jupyter/jupyter                           bbdb81af137e8f44b84fb17b047144bd058e7d1f
 extension   r-jupyter/jupyterlab-frontend-capabilities  b499415c3d9b55fb2977be3f7158437835f9dcca
 extension   r-jupyter/jupyterlab-r-errors               5d579381441cdd0d469998a1ad98a62c9b6939eb
 extension   r-jupyter/jupyterlab-r-notifications        b5fbf8ddd92602638028401bd3de83cb809fab53
 extension   r-jupyter/jupyterlab-r-statusbar            572f43b1da59fe07822b9077a34aa9e388ae694a
+extension   r-jupyter/jupyterlab-r                      9234978bad8e18a5517711d3f01e7a41085667f5

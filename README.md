@@ -93,14 +93,20 @@ twice in the terminal.
 | Errors as panels | the kernel, [xeus-r](https://github.com/jupyter-xeus/xeus-r) | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
 | Notifications | [jupyter.notifications](https://github.com/r-jupyter/jupyter.notifications) | [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications) |
 | Status bar items | [jupyter.statusbar](https://github.com/r-jupyter/jupyter.statusbar) | [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar) |
-| What the frontend supports | [hera](https://github.com/r-jupyter/hera) | [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities) |
+| What works in this notebook | [jupyter](https://github.com/r-jupyter/jupyter), [hera](https://github.com/r-jupyter/hera) | [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities) |
 
-### What JupyterLab tells R
+It also installs [jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r),
+which will install all the extensions in one line once they are released. The
+checks make sure that it lists the extensions the preview installs.
 
-When a notebook connects, JupyterLab tells the kernel which protocols its
-extensions speak, and R packages read it with hera:
+### What works in this notebook
 
-![The protocols JupyterLab announced, listed from R](docs/capabilities.png)
+`library(jupyter)` attaches the r-jupyter packages. When a notebook connects,
+JupyterLab tells the kernel which protocols its extensions speak, and
+`jupyter_sitrep()` checks each feature from end to end, the R package and the
+extension:
+
+![library(jupyter) and jupyter_sitrep() in the notebook, with each feature checked](docs/sitrep.png)
 
 ### Notifications
 

@@ -9,6 +9,12 @@ import * as path from 'path';
 
 const NOTEBOOK = 'preview.ipynb';
 
+/**
+ * The features jupyter_sitrep() must report as working. Errors joins once
+ * jupyterlab-r-errors announces its capability (r-jupyter/jupyterlab-r-errors#9).
+ */
+const FEATURES = ['Notifications', 'Status bar'];
+
 /** The index of the first cell whose source starts with this text. */
 async function cellIndex(page: IJupyterLabPageFixture, start: string) {
   const sources = await page.evaluate(() => {
@@ -57,21 +63,20 @@ test('the preview notebook', async ({ page, tmpPath }) => {
   await page.notebook.activate(NOTEBOOK);
   await page.locator('#jp-main-statusbar').getByText('Idle').waitFor();
 
-  await run(page, 'library(jupyter.notifications)');
-
-  // JupyterLab told the kernel what its extensions speak, and hera reads it.
-  const announced = await run(page, 'announced <-');
-  for (const name of [
-    'r-jupyter.frontend-capabilities',
-    'r-jupyter.notifications',
-    'r-jupyter.statusbar'
-  ]) {
-    await expect(announced.locator('.jp-OutputArea-output')).toContainText(
-      name
+  // JupyterLab told the kernel what its extensions speak: library(jupyter)
+  // and jupyter_sitrep() check each feature with it.
+  const attached = await run(page, 'library(jupyter)');
+  await expect(attached.locator('.jp-OutputArea-output')).toContainText(
+    'In this notebook'
+  );
+  const sitrep = await run(page, 'jupyter_sitrep()');
+  for (const feature of FEATURES) {
+    await expect(sitrep.locator('.jp-OutputArea-output')).toContainText(
+      `✔ ${feature}: `
     );
   }
   await expect(
-    (await run(page, 'hera::frontend_has')).locator('.jp-OutputArea-output')
+    (await run(page, 'frontend_has(')).locator('.jp-OutputArea-output')
   ).toContainText('TRUE');
 
   // Notifications, outside the cell's output.
