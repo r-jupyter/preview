@@ -1,0 +1,8 @@
+.pixi/
+.build/
+.jupyter/
+.ipynb_checkpoints/
+ui-tests/node_modules/
+ui-tests/test-results/
+ui-tests/playwright-report/
+ui-tests/.yarn/

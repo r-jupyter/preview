@@ -1,0 +1,53 @@
+[workspace]
+name = "r-jupyter-preview"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-64", "osx-arm64"]
+
+[dependencies]
+# Building xeus-r, which isn't on conda-forge in a recent enough version yet.
+cmake = "*"
+ninja = "*"
+make = "*"
+cxx-compiler = "*"
+xeus = ">=7.0.0"
+xeus-zmq = ">=5.0.0,<6"
+nlohmann_json = "*"
+r-cpp11 = "*"
+# R, and the packages that xeus-r and the r-jupyter packages import.
+# R 4.6 until xeus-r builds with it: jupyter-xeus/xeus-r#354.
+r-base = ">=4.5,<4.6"
+r-cli = "*"
+r-jsonlite = "*"
+r-r6 = "*"
+r-rlang = "*"
+r-withr = "*"
+# JupyterLab, and building its extensions.
+python = ">=3.11"
+pip = "*"
+nodejs = ">=22"
+jupyterlab = ">=4.7,<5"
+hatchling = "*"
+hatch-jupyter-builder = "*"
+hatch-nodejs-version = "*"
+# Running the preview notebook in CI.
+nbclient = "*"
+nbformat = "*"
+# Fetching the sources.
+curl = "*"
+git = "*"
+
+[activation.env]
+# Keep the preview apart from your own Jupyter and R setup: its settings,
+# kernels and extensions, and your R library and profile.
+JUPYTER_CONFIG_DIR = "$PIXI_PROJECT_ROOT/.jupyter/config"
+JUPYTER_DATA_DIR = "$PIXI_PROJECT_ROOT/.jupyter/data"
+R_LIBS_USER = "$CONDA_PREFIX/lib/R/library"
+R_ENVIRON_USER = "/dev/null"
+R_PROFILE_USER = "/dev/null"
+
+[tasks]
+setup = { cmd = "bash scripts/setup.sh", description = "Build xeus-r, install the R packages and the JupyterLab extensions of pins.txt" }
+preview = { cmd = "jupyter lab preview.ipynb", depends-on = ["setup"], description = "Open the preview notebook in JupyterLab" }
+check = { cmd = "bash scripts/check.sh", depends-on = ["setup"], description = "Run the preview notebook, and check that everything is installed" }
+ui-check = { cmd = "bash scripts/ui-check.sh", depends-on = ["setup"], description = "Run the preview notebook in JupyterLab, with Playwright" }
+pin = { cmd = "bash scripts/pin.sh", description = "Pin the current main branch of each repository" }
