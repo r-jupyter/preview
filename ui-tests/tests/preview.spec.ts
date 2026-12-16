@@ -10,10 +10,10 @@ import * as path from 'path';
 const NOTEBOOK = 'preview.ipynb';
 
 /**
- * The features jupyter_sitrep() must report as working. Errors joins once
- * jupyterlab-r-errors announces its capability (r-jupyter/jupyterlab-r-errors#9).
+ * The features jupyter_sitrep() must report as working: the core features of
+ * jupyter, whose extensions jupyterlab-r installs.
  */
-const FEATURES = ['Notifications', 'Status bar'];
+const FEATURES = ['Errors', 'Notifications', 'Status bar'];
 
 /** The index of the first cell whose source starts with this text. */
 async function cellIndex(page: IJupyterLabPageFixture, start: string) {

@@ -7,9 +7,9 @@ kernel      jupyter-xeus/xeus-r                         df115b0bac9159cef3091c0b
 r           r-jupyter/hera                              98ae215c2f5bfd51e26fcf8d59d073b6b2efa324
 r           r-jupyter/jupyter.notifications             f10039a284332d0eefa2361191f4003949a7c56d
 r           r-jupyter/jupyter.statusbar                 bbeb48c4663e2cfabdb50bea016f76201c0f84b9
-r           r-jupyter/jupyter                           1f32dfa0a70fbbb30796b16e6de7b368d0b687c6
+r           r-jupyter/jupyter                           898c04dc67e8903aafe7f33c3427a8ffb593eebe
 extension   r-jupyter/jupyterlab-frontend-capabilities  b499415c3d9b55fb2977be3f7158437835f9dcca
-extension   r-jupyter/jupyterlab-r-errors               5d579381441cdd0d469998a1ad98a62c9b6939eb
+extension   r-jupyter/jupyterlab-r-errors               9fcdcb91670ab4b4065e2fbeaed79e9fa9ac732a
 extension   r-jupyter/jupyterlab-r-notifications        b5fbf8ddd92602638028401bd3de83cb809fab53
 extension   r-jupyter/jupyterlab-r-statusbar            572f43b1da59fe07822b9077a34aa9e388ae694a
 extension   r-jupyter/jupyterlab-r                      9234978bad8e18a5517711d3f01e7a41085667f5
