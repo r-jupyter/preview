@@ -1,3 +1,190 @@
-# demo
+# preview
 
-Try r-jupyter locally.
+Try what [r-jupyter](https://github.com/r-jupyter) has merged but not
+released yet, on your own computer: the
+[xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel, built from source,
+with the R packages and the JupyterLab extensions around it, and a notebook
+that shows them.
+
+Released versions will have a demo of their own. This is for what comes
+next: it changes when the repositories do, and may break.
+
+## Run it with pixi
+
+[pixi](https://pixi.sh) installs everything the preview needs, R,
+JupyterLab, compilers and Node.js included, inside this folder. You need
+nothing else, on macOS (Apple silicon or Intel) or Linux (x86-64). Windows
+isn't supported yet.
+
+### 1. Install pixi
+
+If `pixi --version` doesn't print a version:
+
+```bash
+curl -fsSL https://pixi.sh/install.sh | sh
+```
+
+or, with Homebrew, `brew install pixi`. Then open a new terminal, so that
+`pixi` is on your `PATH`. Other ways: [pixi's installation
+page](https://pixi.sh/latest/installation/).
+
+### 2. Get the preview
+
+```bash
+git clone https://github.com/r-jupyter/preview
+cd preview
+```
+
+### 3. Run it
+
+```bash
+pixi run preview
+```
+
+The first time, this:
+
+1. installs R, JupyterLab and the build tools into `.pixi/`;
+2. builds xeus-r from source, and installs the R packages and the
+   JupyterLab extensions at the commits in [pins.txt](pins.txt);
+3. starts JupyterLab, and opens `preview.ipynb` in your browser.
+
+It takes a few minutes, mostly building xeus-r. The next times, it starts
+JupyterLab right away.
+
+In the notebook, run the cells one by one (<kbd>Shift</kbd>+<kbd>Enter</kbd>),
+and watch the notifications, at the bottom right, and the status bar, at the
+bottom of the window, as much as the cells' outputs. **Run All** works too, and
+stops at the error at the end, on purpose.
+
+### 4. Stop it
+
+In JupyterLab, **File › Shut Down**, or press <kbd>Ctrl</kbd>+<kbd>C</kbd>
+twice in the terminal.
+
+### The tasks
+
+| Command | What it does |
+| --- | --- |
+| `pixi run preview` | Installs what is missing, then opens the notebook in JupyterLab |
+| `pixi run setup` | Installs what is missing, or changed in `pins.txt`, and stops there |
+| `pixi run check` | Runs the notebook without a browser, and checks the result |
+| `pixi run ui-check` | Runs the notebook in JupyterLab, with Playwright |
+| `pixi run media` | Takes the README's screenshots again |
+| `pixi task list` | Lists them |
+
+### If something goes wrong
+
+- `pixi run setup` prints each step: the last one before the error says
+  which component failed.
+- To start over, delete what the preview installed, and run it again:
+
+  ```bash
+  rm -rf .pixi .jupyter .build
+  pixi run preview
+  ```
+
+- Please [open an issue](https://github.com/r-jupyter/preview/issues), with
+  your system and the output of `pixi run setup`.
+
+## What it has
+
+| Feature | R package | JupyterLab extension |
+| --- | --- | --- |
+| Errors as panels | the kernel, [xeus-r](https://github.com/jupyter-xeus/xeus-r) | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
+| Notifications | [jupyter.notifications](https://github.com/r-jupyter/jupyter.notifications) | [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications) |
+| Status bar items | [jupyter.statusbar](https://github.com/r-jupyter/jupyter.statusbar) | [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar) |
+| What works in this notebook | [jupyter](https://github.com/r-jupyter/jupyter), [hera](https://github.com/r-jupyter/hera) | [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities) |
+
+It also installs [jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r),
+which will install all the extensions in one line once they are released. The
+checks make sure that it lists the extensions the preview installs.
+
+### What works in this notebook
+
+`library(jupyter)` attaches the r-jupyter packages. When a notebook connects,
+JupyterLab tells the kernel which protocols its extensions speak, and
+`jupyter_sitrep()` checks each feature from end to end, the R package and the
+extension:
+
+![library(jupyter) and jupyter_sitrep() in the notebook, with each feature checked](docs/sitrep.png)
+
+### Notifications
+
+`notify()` and its variants show JupyterLab notifications, outside the
+cell, and a notification can show progress while the code runs:
+
+![Notifications sent from R](docs/notifications.png)
+
+### The status bar
+
+`status_item()` puts a text in JupyterLab's status bar, and updates it while
+the cell runs, here at "Simulating: 40%", bottom right:
+
+![A status item updated while the cell runs](docs/statusbar.png)
+
+A page opened later, here a second browser tab, gets the items already
+shown:
+
+![The same item on a page opened later](docs/statusbar-other-page.png)
+
+The status items are outlined in orange in these screenshots only.
+
+### Errors
+
+An R error shows as a panel, with its chained causes and the backtrace:
+
+![An R error with its cause and backtrace](docs/error.png)
+
+Each comes from its repository, at the commit in [pins.txt](pins.txt).
+Widgets, htmlwidgets and progress bars come later:
+[#1](https://github.com/r-jupyter/preview/issues/1).
+
+## Keep it current
+
+```bash
+git pull
+pixi run setup
+```
+
+`setup` installs what changed in `pins.txt`, and skips the rest. `pixi run
+preview` runs it too.
+
+To try what is merged now, rather than what is pinned, with the main branch
+of each repository:
+
+```bash
+PREVIEW_PINS=main pixi run setup
+```
+
+and `pixi run setup` to go back to the pins.
+
+## Apart from your own setup
+
+The preview has its own R, JupyterLab, settings, kernels and extensions, in
+`.pixi/` and `.jupyter/`. It doesn't read your R library, `.Rprofile` or
+`.Renviron`, nor your Jupyter settings, and changes none of them. To remove
+it, delete the folder.
+
+## Checks
+
+```bash
+pixi run check
+```
+
+checks that the kernel and the extensions are installed, and runs the
+notebook. Then
+
+```bash
+pixi run ui-check
+```
+
+runs it in JupyterLab, with [Playwright](https://playwright.dev), and checks
+what each feature shows there: what the frontend tells the kernel, the
+notifications, the status bar, also on a page opened later, and the error
+panel.
+
+`pixi run media` takes the screenshots above again, the same way.
+
+CI runs both on Linux and macOS, with the pinned commits and with the main
+branches, each week and on each change: it is where the repositories are
+tested together.

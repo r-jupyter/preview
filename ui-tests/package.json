@@ -1,0 +1,14 @@
+{
+  "name": "r-jupyter-preview-ui-tests",
+  "version": "1.0.0",
+  "description": "The preview notebook in JupyterLab",
+  "private": true,
+  "scripts": {
+    "start": "jupyter lab --config jupyter_server_test_config.py",
+    "test": "jlpm playwright test"
+  },
+  "devDependencies": {
+    "@jupyterlab/galata": "^5.0.5",
+    "@playwright/test": "^1.60.0"
+  }
+}
