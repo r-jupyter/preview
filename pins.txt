@@ -6,7 +6,7 @@
 kernel      jupyter-xeus/xeus-r                         747f9341a454f573a894810167657e294d39994f
 r           r-jupyter/hera                              07107667bda3f7964700998e87a3d17305293d36
 r           r-jupyter/jupyter.display                   1f5852f2eefe73c64c6e842910d925e3486a672f
-r           r-jupyter/jupyter.errors                    2f264da11583e7245c37cc0c9c6f5ec79cc91506
+r           r-jupyter/jupyter.errors                    534c45911f7a20728d52347b3669bdb61fc318f9
 r           r-jupyter/jupyter.notifications             ce986f26862f048881968e34cab1b1c3e0983933
 r           r-jupyter/jupyter.statusbar                 eecd75f3997fa1a8cc6fcef39e6172d9d84ace62
 r           r-jupyter/jupyter                           eda2ff3af96c1bc9300081b69c5bbaeee3d7eb62
