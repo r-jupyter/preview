@@ -90,8 +90,8 @@ twice in the terminal.
 
 | Feature | R package | JupyterLab extension |
 | --- | --- | --- |
-| Errors as panels | the kernel, [xeus-r](https://github.com/jupyter-xeus/xeus-r) | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
-| Tables and HTML | [jupyter.display](https://github.com/r-jupyter/jupyter.display) | none needed |
+| Errors as panels | [jupyter.errors](https://github.com/r-jupyter/jupyter.errors) | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
+| Tables and HTML | [jupyter.display](https://github.com/r-jupyter/jupyter.display) | [jupyterlab-r-display](https://github.com/r-jupyter/jupyterlab-r-display), optional |
 | Notifications | [jupyter.notifications](https://github.com/r-jupyter/jupyter.notifications) | [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications) |
 | Status bar items | [jupyter.statusbar](https://github.com/r-jupyter/jupyter.statusbar) | [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar) |
 | What works in this notebook | [jupyter](https://github.com/r-jupyter/jupyter), [hera](https://github.com/r-jupyter/hera) | [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities) |
@@ -116,6 +116,13 @@ their dimensions and column types, and htmltools tags as HTML, in a page of
 their own. JupyterLab renders them without an extension:
 
 ![head(penguins) as a table, with its dimensions and column types](docs/display.png)
+
+`display_options()` and `display_disable()` change how values show, such as
+the most rows of a table. The optional extension jupyterlab-r-display adds a
+**Display** panel to JupyterLab's right sidebar, which shows the same
+settings and changes them:
+
+![The Display panel, next to a table of 6 of its 344 rows](docs/display-panel.png)
 
 ### Notifications
 

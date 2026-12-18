@@ -38,6 +38,7 @@ extensions = subprocess.run(
 listing = extensions.stdout + extensions.stderr
 for name in [
     "@r-jupyter/jupyterlab-frontend-capabilities",
+    "@r-jupyter/jupyterlab-display",
     "@r-jupyter/jupyterlab-errors",
     "@r-jupyter/jupyterlab-notifications",
     "@r-jupyter/jupyterlab-statusbar",
@@ -105,7 +106,7 @@ check(
 )
 text = "".join(o.get("data", {}).get("text/plain", "") for o in results)
 check("R is running in the xeus-r kernel" in text, "jupyter_sitrep() finds the kernel")
-for feature in ["Errors", "Notifications", "Status bar"]:
+for feature in ["Errors", "Notifications", "Rich display", "Status bar"]:
     check(f"{feature}: " in text, f"jupyter_sitrep() lists {feature}")
 
 # jupyter.display: a data frame is a table, and htmltools tags a page of
@@ -119,9 +120,12 @@ def result_html(start):
     )
 
 
-table = result_html("library(jupyter.display)")
+table = result_html("head(penguins)")
 check('<table class="dataframe">' in table, "a data frame is an HTML table")
 check("A data frame: 6 \u00d7 8" in table, "the table has its dimensions")
+longer = result_html("display_options(")
+check("A data frame: 344 \u00d7 8" in longer, "display_options() sets the rows of tables")
+check(longer.count("<tr") < 20, "a larger table shows its first and last rows")
 check(
     result_html("htmltools::").startswith("<!doctype html>"),
     "htmltools tags are an HTML page",

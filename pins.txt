@@ -3,14 +3,16 @@
 # `pixi run pin` writes the commit of each main branch here.
 #
 # kind      repository                                  commit
-kernel      jupyter-xeus/xeus-r                         df115b0bac9159cef3091c0bf4eb7cdefcb7988a
-r           r-jupyter/hera                              f87197e75d54e557105201335d9c11d391b1ce51
-r           r-jupyter/jupyter.display                   cc5b033ce8459260e183de9e1792ffea6655d98c
-r           r-jupyter/jupyter.notifications             d57525ecaa296e64ecc06aa2d337389e41750bf6
-r           r-jupyter/jupyter.statusbar                 367fd5904cf64eb3a72b3a20c66e89c4bb272c5b
-r           r-jupyter/jupyter                           2bf8adb2d35947b499a4e2ead38f73cc168435bd
+kernel      jupyter-xeus/xeus-r                         747f9341a454f573a894810167657e294d39994f
+r           r-jupyter/hera                              07107667bda3f7964700998e87a3d17305293d36
+r           r-jupyter/jupyter.display                   1f5852f2eefe73c64c6e842910d925e3486a672f
+r           r-jupyter/jupyter.errors                    2f264da11583e7245c37cc0c9c6f5ec79cc91506
+r           r-jupyter/jupyter.notifications             ce986f26862f048881968e34cab1b1c3e0983933
+r           r-jupyter/jupyter.statusbar                 eecd75f3997fa1a8cc6fcef39e6172d9d84ace62
+r           r-jupyter/jupyter                           eda2ff3af96c1bc9300081b69c5bbaeee3d7eb62
 extension   r-jupyter/jupyterlab-frontend-capabilities  b499415c3d9b55fb2977be3f7158437835f9dcca
-extension   r-jupyter/jupyterlab-r-errors               9fcdcb91670ab4b4065e2fbeaed79e9fa9ac732a
-extension   r-jupyter/jupyterlab-r-notifications        b5fbf8ddd92602638028401bd3de83cb809fab53
+extension   r-jupyter/jupyterlab-r-errors               c645c61319c1937c40a703263c3119c725d4201a
+extension   r-jupyter/jupyterlab-r-display              98d46caa19fdcd056de650642a9e89abbd889a06
+extension   r-jupyter/jupyterlab-r-notifications        66cfd3d89c682f0df0889fc9024dcb174e3f79e0
 extension   r-jupyter/jupyterlab-r-statusbar            572f43b1da59fe07822b9077a34aa9e388ae694a
 extension   r-jupyter/jupyterlab-r                      9234978bad8e18a5517711d3f01e7a41085667f5

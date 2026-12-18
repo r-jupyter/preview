@@ -99,14 +99,30 @@ test('@media the preview notebook', async ({ page, tmpPath }) => {
 
   // Tables and HTML.
   await run(page, 'frontend_has(');
-  await run(page, 'library(jupyter.display)');
+  await run(page, 'head(penguins)');
   await run(page, 'htmltools::');
   // The table's cell, with its code and the table.
-  const table = cell(page, await cellIndex(page, 'library(jupyter.display)'));
+  const table = cell(page, await cellIndex(page, 'head(penguins)'));
   await table.locator('table.dataframe').waitFor();
   await table.scrollIntoViewIfNeeded();
   await page.waitForTimeout(300);
   await table.screenshot({ path: path.join(DOCS, 'display.png') });
+
+  // The Display panel, next to the table whose options it shows.
+  await run(page, 'display_options(');
+  await page.evaluate(() =>
+    (window as any).jupyterapp.shell.activateById('r-jupyter-display')
+  );
+  await page
+    .locator(
+      '#r-jupyter-display .jp-r-DisplayClass[data-class="data.frame"] [data-option="max_rows"] input'
+    )
+    .waitFor();
+  await scrollTo(page, 'display_options(');
+  await page.screenshot({ path: path.join(DOCS, 'display-panel.png') });
+  await page.evaluate(() =>
+    (window as any).jupyterapp.shell.collapseRight()
+  );
 
   // Notifications.
   await scrollTo(page, 'frontend_has(');
