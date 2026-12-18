@@ -11,9 +11,9 @@ const NOTEBOOK = 'preview.ipynb';
 
 /**
  * The features jupyter_sitrep() must report as working: the core features of
- * jupyter, whose extensions jupyterlab-r installs.
+ * jupyter, with their extensions, which the preview installs.
  */
-const FEATURES = ['Errors', 'Notifications', 'Status bar'];
+const FEATURES = ['Errors', 'Notifications', 'Rich display', 'Status bar'];
 
 /** The index of the first cell whose source starts with this text. */
 async function cellIndex(page: IJupyterLabPageFixture, start: string) {
@@ -81,6 +81,31 @@ test('the preview notebook', async ({ page, tmpPath }) => {
   await expect(
     (await run(page, 'frontend_has(')).locator('.jp-OutputArea-output')
   ).toContainText('TRUE');
+
+  // Tables and HTML, without an extension.
+  const table = await run(page, 'head(penguins)');
+  await expect(table.locator('table.dataframe caption')).toHaveText(
+    'A data frame: 6 × 8'
+  );
+  const tags = await run(page, 'htmltools::');
+  await expect(
+    tags.frameLocator('iframe').getByText('Penguins of the Palmer Archipelago')
+  ).toBeVisible();
+
+  // The options of tables, in R and in the Display panel of
+  // jupyterlab-r-display.
+  const longer = await run(page, 'display_options(');
+  await expect(longer.locator('table.dataframe caption')).toHaveText(
+    'A data frame: 344 × 8'
+  );
+  await page.evaluate(() =>
+    (window as any).jupyterapp.shell.activateById('r-jupyter-display')
+  );
+  await expect(
+    page.locator(
+      '#r-jupyter-display .jp-r-DisplayClass[data-class="data.frame"] [data-option="max_rows"] input'
+    )
+  ).toHaveValue('6');
 
   // Notifications, outside the cell's output.
   await run(page, 'notify("Hello from R"');
