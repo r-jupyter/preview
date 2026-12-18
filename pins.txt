@@ -5,6 +5,7 @@
 # kind      repository                                  commit
 kernel      jupyter-xeus/xeus-r                         df115b0bac9159cef3091c0bf4eb7cdefcb7988a
 r           r-jupyter/hera                              f87197e75d54e557105201335d9c11d391b1ce51
+r           r-jupyter/jupyter.display                   cc5b033ce8459260e183de9e1792ffea6655d98c
 r           r-jupyter/jupyter.notifications             d57525ecaa296e64ecc06aa2d337389e41750bf6
 r           r-jupyter/jupyter.statusbar                 367fd5904cf64eb3a72b3a20c66e89c4bb272c5b
 r           r-jupyter/jupyter                           2bf8adb2d35947b499a4e2ead38f73cc168435bd

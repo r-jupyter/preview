@@ -82,6 +82,16 @@ test('the preview notebook', async ({ page, tmpPath }) => {
     (await run(page, 'frontend_has(')).locator('.jp-OutputArea-output')
   ).toContainText('TRUE');
 
+  // Tables and HTML, without an extension.
+  const table = await run(page, 'library(jupyter.display)');
+  await expect(table.locator('table.dataframe caption')).toHaveText(
+    'A data frame: 6 × 8'
+  );
+  const tags = await run(page, 'htmltools::');
+  await expect(
+    tags.frameLocator('iframe').getByText('Penguins of the Palmer Archipelago')
+  ).toBeVisible();
+
   // Notifications, outside the cell's output.
   await run(page, 'notify("Hello from R"');
   await expect(toasts(page).getByText('Hello from R')).toBeVisible();

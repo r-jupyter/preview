@@ -97,8 +97,18 @@ test('@media the preview notebook', async ({ page, tmpPath }) => {
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(DOCS, 'sitrep.png') });
 
-  // Notifications.
+  // Tables and HTML.
   await run(page, 'frontend_has(');
+  await run(page, 'library(jupyter.display)');
+  await run(page, 'htmltools::');
+  // The table's cell, with its code and the table.
+  const table = cell(page, await cellIndex(page, 'library(jupyter.display)'));
+  await table.locator('table.dataframe').waitFor();
+  await table.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await table.screenshot({ path: path.join(DOCS, 'display.png') });
+
+  // Notifications.
   await scrollTo(page, 'frontend_has(');
   await run(page, 'notify("Hello from R"');
   await run(page, 'notify_info(');
