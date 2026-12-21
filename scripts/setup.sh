@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the components of pins.txt into the pixi environment, in order,
+# Installs the components of the pins into the pixi environment, in order,
 # from their source at the pinned commit. A component already installed at
 # its commit, with the same R and Python, is skipped, so running it again is
 # quick; a new R or Python, as after `pixi update`, rebuilds everything.
@@ -31,14 +31,16 @@ fetch() {
 }
 
 install_kernel() {
-    local src=$1
-    cmake -S "$src" -B "$src/build" -G Ninja \
+    # A build folder for each environment, as they share the sources.
+    local src=$1 dir
+    dir="$src/build-$(basename "$CONDA_PREFIX")"
+    cmake -S "$src" -B "$dir" -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_PREFIX_PATH="$CONDA_PREFIX" \
         -DCMAKE_INSTALL_PREFIX="$CONDA_PREFIX" \
         -DCMAKE_INSTALL_LIBDIR=lib
-    cmake --build "$src/build" --parallel
-    cmake --install "$src/build"
+    cmake --build "$dir" --parallel
+    cmake --install "$dir"
 }
 
 install_r() {
@@ -64,4 +66,8 @@ pins | while read -r kind repo commit; do
     echo "$commit $toolchain" > "$stamp"
 done
 
-step "Ready: pixi run preview"
+if [[ "${PREVIEW_SET:-}" == "additional" ]]; then
+    step "Ready: pixi run -e additional preview"
+else
+    step "Ready: pixi run preview"
+fi

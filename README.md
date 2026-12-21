@@ -72,6 +72,9 @@ twice in the terminal.
 | `pixi run media` | Takes the README's screenshots again |
 | `pixi task list` | Lists them |
 
+Each runs in the core environment. Add `-e additional` for [the additional
+features](#additional-features): `pixi run -e additional preview`.
+
 ### If something goes wrong
 
 - `pixi run setup` prints each step: the last one before the error says
@@ -152,10 +155,33 @@ An R error shows as a panel, with its chained causes and the backtrace:
 ![An R error with its cause and backtrace](docs/error.png)
 
 Each comes from its repository, at the commit in [pins.txt](pins.txt).
-More features come later: htmlwidgets
-([#4](https://github.com/r-jupyter/preview/issues/4)), Jupyter widgets
-([#5](https://github.com/r-jupyter/preview/issues/5)) and progress
+Progress comes later
 ([#6](https://github.com/r-jupyter/preview/issues/6)).
+
+## Additional features
+
+Some packages are not part of `library(jupyter)`: a notebook attaches them
+when it needs them, and they need JupyterLab extensions of their own. They
+have an environment of their own too, with the core features and them, and
+a notebook, `additional.ipynb`:
+
+```bash
+pixi run -e additional preview
+```
+
+| Feature | R package | JupyterLab extension |
+| --- | --- | --- |
+| Jupyter widgets | [jupyter.widgets](https://github.com/r-jupyter/jupyter.widgets) | [jupyterlab_widgets](https://github.com/jupyter-widgets/ipywidgets), as for Python |
+| htmlwidgets | [jupyter.htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets) | [jupyterlab-r-htmlwidget](https://github.com/r-jupyter/jupyterlab-r-htmlwidget) |
+
+jupyter.widgets has the widgets of ipywidgets, as R6 objects in sync with
+the page, and `interact()`, which makes controls for a function's arguments
+and shows what it prints and plots. jupyter.htmlwidgets shows htmlwidgets,
+such as DT tables or leaflet maps, live.
+
+They come from their repositories, at the commits in
+[pins-additional.txt](pins-additional.txt). The core environment doesn't
+install them, so its checks show that the core features work without them.
 
 ## Keep it current
 
@@ -164,7 +190,9 @@ git pull
 pixi run setup
 ```
 
-`setup` installs what changed in `pins.txt`, and skips the rest. `pixi run
+`setup` installs what changed in `pins.txt`, and skips the rest;
+`pixi run -e additional setup` does the same for the additional
+environment, with `pins-additional.txt`. `pixi run
 preview` runs it too.
 
 To try what is merged now, rather than what is pinned, with the main branch
@@ -199,10 +227,11 @@ pixi run ui-check
 runs it in JupyterLab, with [Playwright](https://playwright.dev), and checks
 what each feature shows there: what the frontend tells the kernel, the
 tables and HTML, the notifications, the status bar, also on a page opened later, and the error
-panel.
+panel. With `-e additional`, both run `additional.ipynb`, and check the
+widgets, which R and the page both change, and an htmlwidget.
 
 `pixi run media` takes the screenshots above again, the same way.
 
-CI runs both on Linux and macOS, with the pinned commits and with the main
-branches, each week and on each change: it is where the repositories are
+CI runs both on Linux and macOS, in both environments, with the pinned
+commits and with the main branches, each week and on each change: it is where the repositories are
 tested together.

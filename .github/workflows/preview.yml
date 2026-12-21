@@ -2,7 +2,8 @@ name: Preview
 
 # Builds the preview from scratch and runs its notebook: the pinned commits,
 # which are what people try, and the main branch of each repository, to
-# learn early that they no longer work together.
+# learn early that they no longer work together. Each of the two pixi
+# environments: the core features, and the additional ones.
 
 on:
   push:
@@ -18,7 +19,7 @@ concurrency:
 
 jobs:
   check:
-    name: ${{ matrix.pins }} on ${{ matrix.os }}
+    name: ${{ matrix.set }}, ${{ matrix.pins }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     # The main branches are a forecast: they don't fail the run.
     continue-on-error: ${{ matrix.pins == 'main' }}
@@ -27,31 +28,34 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
         pins: [pinned, main]
+        set: [core, additional]
     env:
       LANGUAGE: en
       PREVIEW_PINS: ${{ matrix.pins == 'main' && 'main' || '' }}
+      PIXI_ENVIRONMENT: ${{ matrix.set == 'additional' && 'additional' || 'default' }}
     steps:
       - uses: actions/checkout@v7
       - uses: prefix-dev/setup-pixi@v0.11.3
         with:
           pixi-version: v0.86.0
           cache: true
+          environments: ${{ env.PIXI_ENVIRONMENT }}
       - name: Install the preview
-        run: pixi run setup
+        run: pixi run -e $PIXI_ENVIRONMENT setup
       - name: Check it
-        run: pixi run check
+        run: pixi run -e $PIXI_ENVIRONMENT check
       - name: Run it in JupyterLab
         if: success() || failure()
-        run: pixi run ui-check
+        run: pixi run -e $PIXI_ENVIRONMENT ui-check
         env:
           PLAYWRIGHT_WITH_DEPS: ${{ runner.os == 'Linux' && '1' || '' }}
       - name: Keep the notebook that ran, and the Playwright report
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: preview-${{ matrix.pins }}-${{ matrix.os }}
+          name: preview-${{ matrix.set }}-${{ matrix.pins }}-${{ matrix.os }}
           path: |
-            .build/preview.ipynb
+            .build/*.ipynb
             ui-tests/playwright-report/
             ui-tests/test-results/
           if-no-files-found: ignore

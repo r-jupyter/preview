@@ -10,13 +10,21 @@ together in a pixi environment, with `preview.ipynb` to show them. Released
 versions will have their own demo; this repository is not it.
 
 - `pins.txt`: each component, in install order, at a commit.
+- Two pixi environments: `default`, the core features, those
+  `library(jupyter)` attaches, and `additional`, the core features and
+  the packages a notebook attaches on its own, such as jupyter.widgets and
+  jupyter.htmlwidgets, with `pins-additional.txt` and `additional.ipynb`.
+  `PREVIEW_SET=additional`, set by the environment, switches the scripts
+  to them. The core environment never installs the additional components.
 - `scripts/setup.sh`: installs them into the environment, skipping those
   already at their commit (stamps in `$CONDA_PREFIX/share/r-jupyter-preview`).
 - `scripts/check.py`: what CI checks without a frontend: what is installed,
   and the notebook runs on the kernel.
 - `ui-tests/tests/preview.spec.ts`: the notebook in JupyterLab, cell by
   cell, and what each feature shows there.
-- `preview.ipynb`: the tour, in R, one section per feature.
+- `preview.ipynb`: the tour, in R, one section per feature;
+  `additional.ipynb`, the tour of the additional features
+  (`ui-tests/tests/additional.spec.ts`).
 - `docs/`: the README's screenshots, taken by `pixi run media`
   (`ui-tests/tests/media.spec.ts`). Take them again when the notebook or
   what it shows changes. Screenshots, not GIFs.
@@ -35,5 +43,7 @@ versions will have their own demo; this repository is not it.
   those starts when editing the notebook.
 - **Keep the environment apart** from the user's own R and Jupyter setup
   (`[activation.env]` in `pixi.toml`).
-- A component joins when its R package and its extension are both merged.
+- A component joins when its R package and its extension are both merged:
+  in the core environment if `library(jupyter)` attaches it, in the
+  additional one otherwise.
   It leaves for the demo once released.
