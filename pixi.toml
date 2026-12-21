@@ -48,8 +48,23 @@ R_PROFILE_USER = "/dev/null"
 
 [tasks]
 setup = { cmd = "bash scripts/setup.sh", description = "Build xeus-r, install the R packages and the JupyterLab extensions of pins.txt" }
-preview = { cmd = "jupyter lab preview.ipynb", depends-on = ["setup"], description = "Open the preview notebook in JupyterLab" }
+preview = { cmd = "bash scripts/preview.sh", depends-on = ["setup"], description = "Open the preview notebook in JupyterLab" }
 check = { cmd = "bash scripts/check.sh", depends-on = ["setup"], description = "Run the preview notebook, and check that everything is installed" }
 ui-check = { cmd = "bash scripts/ui-check.sh", depends-on = ["setup"], description = "Run the preview notebook in JupyterLab, with Playwright" }
 media = { cmd = "bash scripts/media.sh", depends-on = ["setup"], description = "Take the screenshots of the README, in docs/" }
 pin = { cmd = "bash scripts/pin.sh", description = "Pin the current main branch of each repository" }
+
+# The additional features, not attached by library(jupyter): the core
+# preview, and the components of pins-additional.txt, with what they need.
+# `pixi run -e additional preview` opens additional.ipynb.
+[feature.additional.dependencies]
+jupyterlab_widgets = ">=3.0.15,<4"
+r-digest = "*"
+r-dt = "*"
+r-httpuv = "*"
+
+[feature.additional.activation.env]
+PREVIEW_SET = "additional"
+
+[environments]
+additional = ["additional"]

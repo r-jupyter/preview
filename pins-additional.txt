@@ -1,0 +1,8 @@
+# The additional features: packages that are not attached by library(jupyter),
+# with extensions of their own. `pixi run -e additional ...` installs them
+# after pins.txt, in this order, at these commits.
+#
+# kind      repository                                  commit
+r           r-jupyter/jupyter.widgets                   b20070f97f11a1dc60a5bbb91542a27d8c51e5a8
+r           r-jupyter/jupyter.htmlwidgets               8881b6769c36496dc1053e6a0cbb6d3b86a4f311
+extension   r-jupyter/jupyterlab-r-htmlwidget           bde4885ef3a48ef1c15214072b18293c55e3be05

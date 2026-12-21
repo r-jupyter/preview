@@ -1,0 +1,85 @@
+import { expect, test } from '@jupyterlab/galata';
+import type { IJupyterLabPageFixture } from '@jupyterlab/galata';
+import * as path from 'path';
+
+/**
+ * The notebook of the additional features, run as a user would, cell by
+ * cell, in JupyterLab: widgets that R and the page both change, and an
+ * htmlwidget. The additional environment only: PREVIEW_SET=additional.
+ */
+
+const NOTEBOOK = 'additional.ipynb';
+
+/** The index of the first cell whose source starts with this text. */
+async function cellIndex(page: IJupyterLabPageFixture, start: string) {
+  const sources = await page.evaluate(() => {
+    const panel = (window as any).jupyterapp.shell.currentWidget;
+    return panel.content.widgets.map((cell: any) =>
+      cell.model.sharedModel.getSource()
+    );
+  });
+  const index = sources.findIndex((source: string) =>
+    source.startsWith(start)
+  );
+  if (index < 0) {
+    throw new Error(`No cell starts with ${start}`);
+  }
+  return index;
+}
+
+const cell = (page: IJupyterLabPageFixture, index: number) =>
+  page.locator('.jp-NotebookPanel:not(.lm-mod-hidden) .jp-Cell').nth(index);
+
+/** Runs the cell that starts with this text, waits for it, and returns it. */
+async function run(page: IJupyterLabPageFixture, start: string) {
+  const index = await cellIndex(page, start);
+  await page.notebook.selectCells(index);
+  await page.keyboard.press('Control+Enter');
+  await expect(cell(page, index).locator('.jp-InputPrompt')).toHaveText(
+    /^\[\d+\]:$/,
+    { timeout: 60000 }
+  );
+  return cell(page, index);
+}
+
+test.use({ autoGoto: false });
+
+test('the additional features', async ({ page, tmpPath }) => {
+  await page.goto();
+  await page.contents.uploadFile(
+    path.resolve(__dirname, '..', '..', NOTEBOOK),
+    `${tmpPath}/${NOTEBOOK}`
+  );
+  await page.notebook.openByPath(`${tmpPath}/${NOTEBOOK}`);
+  await page.notebook.activate(NOTEBOOK);
+  await page.locator('#jp-main-statusbar').getByText('Idle').waitFor();
+
+  await run(page, 'library(jupyter.widgets)');
+
+  // A slider, which R reads and sets.
+  const slider = await run(page, 'slider <- IntSlider(');
+  const readout = slider.locator('.widget-readout');
+  await expect(readout).toHaveText('5');
+  await run(page, 'slider$value <- 8');
+  await expect(readout).toHaveText('8');
+
+  // interact(): a plot, drawn again by R when a control changes.
+  const interact = await run(page, 'interact(');
+  const plot = interact.locator('.widget-output img');
+  await expect(plot).toBeVisible();
+  const before = await plot.getAttribute('src');
+  await interact.locator('.widget-dropdown select').selectOption({
+    label: 'tomato'
+  });
+  await expect(plot).not.toHaveAttribute('src', before ?? '');
+
+  // dlink(), through R.
+  const temperatures = await run(page, 'celsius <- FloatSlider(');
+  await expect(temperatures.locator('.widget-text input')).toHaveValue('68');
+
+  // An htmlwidget, live, in a frame of its own.
+  const table = await run(page, 'DT::datatable(');
+  await expect(
+    table.frameLocator('iframe').getByText('Adelie').first()
+  ).toBeVisible({ timeout: 30000 });
+});

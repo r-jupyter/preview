@@ -1,10 +1,12 @@
 """Checks that the preview is installed and works: the xr kernel and the
-JupyterLab extensions are there, and the preview notebook runs on the
-kernel. The last cell fails on purpose, and its error must carry the
-structure the errors extension shows. Writes the notebook it ran to
-.build/preview.ipynb."""
+JupyterLab extensions are there, and the notebook of the environment runs
+on the kernel. In the core environment, preview.ipynb: its last cell fails
+on purpose, and its error must carry the structure the errors extension
+shows. In the additional environment (PREVIEW_SET=additional),
+additional.ipynb, with its widgets. Writes the notebook it ran to .build/."""
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -64,76 +66,143 @@ try:
 except PackageNotFoundError:
     check(False, "jupyterlab-r is installed")
 
-notebook = nbformat.read(root / "preview.ipynb", as_version=4)
-# Without JupyterLab, no errors extension asks the kernel for the structure
-# of errors: the option asks for it instead.
-notebook.cells.insert(
-    0,
-    nbformat.v4.new_code_cell(
-        "options(xeusr.error_data = TRUE)", metadata={"tags": ["check"]}
-    ),
-)
-client = NotebookClient(
-    notebook, kernel_name="xr", timeout=120, resources={"metadata": {"path": str(root)}}
-)
-try:
-    client.execute()
-    check(True, "the preview notebook runs")
-except Exception as error:  # noqa: BLE001
-    check(False, f"the preview notebook runs: {error}")
+def run_notebook(name, setup=None):
+    """Runs a notebook on the kernel, writes it to .build/, and returns it
+    with its code cells."""
+    notebook = nbformat.read(root / name, as_version=4)
+    if setup:
+        notebook.cells.insert(
+            0, nbformat.v4.new_code_cell(setup, metadata={"tags": ["check"]})
+        )
+    client = NotebookClient(
+        notebook, kernel_name="xr", timeout=120, resources={"metadata": {"path": str(root)}}
+    )
+    try:
+        client.execute()
+        check(True, f"{name} runs")
+    except Exception as error:  # noqa: BLE001
+        check(False, f"{name} runs: {error}")
+    out = root / ".build" / name
+    out.parent.mkdir(exist_ok=True)
+    nbformat.write(notebook, out)
 
-out = root / ".build" / "preview.ipynb"
-out.parent.mkdir(exist_ok=True)
-nbformat.write(notebook, out)
+    code = [cell for cell in notebook.cells if cell.cell_type == "code"]
+    for cell in code:
+        errors = [o for o in cell.get("outputs", []) if o.output_type == "error"]
+        expected = "raises-exception" in cell.metadata.get("tags", [])
+        first = cell.source.splitlines()[0] if cell.source else ""
+        check(bool(errors) == expected, f"{'fails' if expected else 'runs'}: {first}")
+    return notebook, code, out
 
-code = [cell for cell in notebook.cells if cell.cell_type == "code"]
-for cell in code:
-    errors = [o for o in cell.get("outputs", []) if o.output_type == "error"]
-    expected = "raises-exception" in cell.metadata.get("tags", [])
-    first = cell.source.splitlines()[0] if cell.source else ""
-    check(bool(errors) == expected, f"{'fails' if expected else 'runs'}: {first}")
 
-# Headless, no frontend announces anything: the sitrep says so, and lists
-# the features of the R packages.
-sitrep = next((c for c in code if c.source.startswith("jupyter_sitrep()")), None)
-results = [
-    o for o in (sitrep.get("outputs", []) if sitrep else [])
-    if o.output_type == "execute_result"
-]
-check(
-    any("text/html" in o.get("data", {}) for o in results),
-    "jupyter_sitrep() shows as HTML",
-)
-text = "".join(o.get("data", {}).get("text/plain", "") for o in results)
-check("R is running in the xeus-r kernel" in text, "jupyter_sitrep() finds the kernel")
-for feature in ["Errors", "Notifications", "Rich display", "Status bar"]:
-    check(f"{feature}: " in text, f"jupyter_sitrep() lists {feature}")
-
-# jupyter.display: a data frame is a table, and htmltools tags a page of
-# their own, as the cells' results.
-def result_html(start):
+def outputs(code, start):
     cell = next((c for c in code if c.source.startswith(start)), None)
-    return "".join(
-        o.get("data", {}).get("text/html", "")
-        for o in (cell.get("outputs", []) if cell else [])
-        if o.output_type == "execute_result"
+    return cell.get("outputs", []) if cell else []
+
+
+def check_core():
+    # Without JupyterLab, no errors extension asks the kernel for the
+    # structure of errors: the option asks for it instead.
+    notebook, code, out = run_notebook(
+        "preview.ipynb", setup="options(xeusr.error_data = TRUE)"
     )
 
+    # Headless, no frontend announces anything: the sitrep says so, and lists
+    # the features of the R packages.
+    sitrep = next((c for c in code if c.source.startswith("jupyter_sitrep()")), None)
+    results = [
+        o for o in (sitrep.get("outputs", []) if sitrep else [])
+        if o.output_type == "execute_result"
+    ]
+    check(
+        any("text/html" in o.get("data", {}) for o in results),
+        "jupyter_sitrep() shows as HTML",
+    )
+    text = "".join(o.get("data", {}).get("text/plain", "") for o in results)
+    check("R is running in the xeus-r kernel" in text, "jupyter_sitrep() finds the kernel")
+    for feature in ["Errors", "Notifications", "Rich display", "Status bar"]:
+        check(f"{feature}: " in text, f"jupyter_sitrep() lists {feature}")
 
-table = result_html("head(penguins)")
-check('<table class="dataframe">' in table, "a data frame is an HTML table")
-check("A data frame: 6 \u00d7 8" in table, "the table has its dimensions")
-longer = result_html("display_options(")
-check("A data frame: 344 \u00d7 8" in longer, "display_options() sets the rows of tables")
-check(longer.count("<tr") < 20, "a larger table shows its first and last rows")
-check(
-    result_html("htmltools::").startswith("<!doctype html>"),
-    "htmltools tags are an HTML page",
-)
+    # jupyter.display: a data frame is a table, and htmltools tags a page of
+    # their own, as the cells' results.
+    def result_html(start):
+        cell = next((c for c in code if c.source.startswith(start)), None)
+        return "".join(
+            o.get("data", {}).get("text/html", "")
+            for o in (cell.get("outputs", []) if cell else [])
+            if o.output_type == "execute_result"
+        )
 
-last = code[-1].get("outputs", [])
-structured = [o for o in last if "application/vnd.r-jupyter.error+json" in o.get("data", {})]
-check(bool(structured), "the error carries its structure for jupyterlab-r-errors")
+    table = result_html("head(penguins)")
+    check('<table class="dataframe">' in table, "a data frame is an HTML table")
+    check("A data frame: 6 \u00d7 8" in table, "the table has its dimensions")
+    longer = result_html("display_options(")
+    check("A data frame: 344 \u00d7 8" in longer, "display_options() sets the rows of tables")
+    check(longer.count("<tr") < 20, "a larger table shows its first and last rows")
+    check(
+        result_html("htmltools::").startswith("<!doctype html>"),
+        "htmltools tags are an HTML page",
+    )
+
+    last = code[-1].get("outputs", [])
+    structured = [o for o in last if "application/vnd.r-jupyter.error+json" in o.get("data", {})]
+    check(bool(structured), "the error carries its structure for jupyterlab-r-errors")
+
+    return out
+
+
+WIDGET_VIEW = "application/vnd.jupyter.widget-view+json"
+
+
+def check_additional():
+    listing_line = next(
+        (l for l in listing.splitlines() if "@jupyter-widgets/jupyterlab-manager " in l), ""
+    )
+    check(
+        "enabled" in listing_line and "OK" in listing_line,
+        "@jupyter-widgets/jupyterlab-manager is enabled",
+    )
+    line = next(
+        (l for l in listing.splitlines() if "@r-jupyter/jupyterlab-htmlwidget " in l), ""
+    )
+    check("enabled" in line and "OK" in line, "@r-jupyter/jupyterlab-htmlwidget is enabled")
+
+    notebook, code, out = run_notebook("additional.ipynb")
+
+    # Widgets show as views of their models, whose state nbclient keeps in
+    # the notebook's metadata.
+    for start in ["slider <- IntSlider(", "interact(", "celsius <- FloatSlider("]:
+        check(
+            any(WIDGET_VIEW in o.get("data", {}) for o in outputs(code, start)),
+            f"a widget shows: {start}",
+        )
+    state = (
+        notebook.metadata.get("widgets", {})
+        .get("application/vnd.jupyter.widget-state+json", {})
+        .get("state", {})
+    )
+    models = [m for m in state.values() if m.get("model_name") == "OutputModel"]
+    check(
+        any(
+            "image/png" in o.get("data", {})
+            for m in models
+            for o in m.get("state", {}).get("outputs", [])
+        ),
+        "interact() shows the plot in its output",
+    )
+    texts = [
+        m["state"].get("value")
+        for m in state.values()
+        if m.get("model_name") == "FloatTextModel"
+    ]
+    check(68 in texts, "dlink() converts 20 \u00b0C to 68 \u00b0F")
+
+    # Without the extension's announcement, an htmlwidget says what it needs.
+    check(bool(outputs(code, "DT::datatable(")), "an htmlwidget shows")
+    return out
+
+
+out = check_additional() if os.environ.get("PREVIEW_SET") == "additional" else check_core()
 
 print()
 if failures:
