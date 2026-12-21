@@ -46,7 +46,9 @@ The first time, this:
 1. installs R, JupyterLab and the build tools into `.pixi/`;
 2. builds xeus-r from source, and installs the R packages and the
    JupyterLab extensions at the commits in [pins.txt](pins.txt);
-3. starts JupyterLab, and opens `preview.ipynb` in your browser.
+3. starts JupyterLab, and opens a copy of `preview.ipynb` in your browser.
+   What you run and change there is not kept: each preview starts from the
+   notebook again.
 
 It takes a few minutes, mostly building xeus-r. The next times, it starts
 JupyterLab right away.
