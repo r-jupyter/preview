@@ -77,6 +77,34 @@ test('the additional features', async ({ page, tmpPath }) => {
   const temperatures = await run(page, 'celsius <- FloatSlider(');
   await expect(temperatures.locator('.widget-text input')).toHaveValue('68');
 
+  // Progress: a bar on the cell while it runs, gone when it ends, and
+  // nothing in its output.
+  await run(page, 'progressr::handlers(');
+  for (const start of ['purrr::walk(', 'squares <- function(']) {
+    const index = await cellIndex(page, start);
+    await page.notebook.selectCells(index);
+    await page.keyboard.press('Control+Enter');
+    const running = cell(page, index);
+    await expect(running.locator('.jp-r-ProgressBar')).toHaveCount(1, {
+      timeout: 30000
+    });
+    await expect(running.locator('.jp-InputPrompt')).toHaveText(
+      /^\[\d+\]:$/,
+      { timeout: 60000 }
+    );
+    await expect(running.locator('.jp-r-ProgressBar')).toHaveCount(0);
+  }
+  await expect(
+    cell(page, await cellIndex(page, 'purrr::walk(')).locator(
+      '.jp-OutputArea-output'
+    )
+  ).toHaveCount(0);
+  await expect(
+    cell(page, await cellIndex(page, 'squares <- function(')).locator(
+      '.jp-OutputArea-output'
+    )
+  ).toHaveText('[1] 22140');
+
   // An htmlwidget, live, in a frame of its own.
   const table = await run(page, 'DT::datatable(');
   await expect(
