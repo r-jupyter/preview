@@ -230,8 +230,8 @@ for (const [mode, theme] of Object.entries(THEMES)) {
       'needs MEDIA_DIR and HANDLER_ARTICLE'
     );
     await open(page, tmpPath, theme, [
-      chunks(HANDLER_ARTICLE, ['html', 'output', 'handler', 'use']),
-      'use_html_progress()',
+      chunks(HANDLER_ARTICLE, ['html', 'output', 'handler']),
+      'jupyter::setup(progress = handler_html(), quiet = TRUE)',
       `${FIT}\nfit_models(100)`
     ]);
     for (const index of [0, 1]) {
