@@ -25,6 +25,9 @@ versions will have their own demo; this repository is not it.
 - `preview.ipynb`: the tour, in R, one section per feature;
   `additional.ipynb`, the tour of the additional features
   (`ui-tests/tests/additional.spec.ts`).
+- `ui-tests/tests/articles.spec.ts`: the figures about progress of the
+  articles of jupyter.progress, jupyter.notifications and jupyter.statusbar,
+  with `MEDIA_DIR=<folder> pixi run -e additional media`.
 - `docs/`: the README's screenshots, taken by `pixi run media`
   (`ui-tests/tests/media.spec.ts`). Take them again when the notebook or
   what it shows changes. Screenshots, not GIFs.
