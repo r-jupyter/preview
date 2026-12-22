@@ -3,15 +3,15 @@
 # `pixi run pin` writes the commit of each main branch here.
 #
 # kind      repository                                  commit
-kernel      jupyter-xeus/xeus-r                         747f9341a454f573a894810167657e294d39994f
-r           r-jupyter/hera                              07107667bda3f7964700998e87a3d17305293d36
-r           r-jupyter/jupyter.display                   1f5852f2eefe73c64c6e842910d925e3486a672f
-r           r-jupyter/jupyter.errors                    534c45911f7a20728d52347b3669bdb61fc318f9
-r           r-jupyter/jupyter.notifications             35c007c01b9bf60c86d8c2a19cbcac8b45f5a418
-r           r-jupyter/jupyter.statusbar                 c861d97be0c82c71bc464e61468145bc67a8d682
-r           r-jupyter/jupyter                           8aa7048287d8dd5d8496d2587bdd7c47dba2537b
+kernel      jupyter-xeus/xeus-r                         e720ce88f9a511e8b92115347f034ec921716c9d
+r           r-jupyter/hera                              d60124dce6289cccc8f37d9658ef71794d225ce2
+r           r-jupyter/jupyter.display                   0d9eae28b55fa691fcc7fe5bd9bd6c4ff703279c
+r           r-jupyter/jupyter.errors                    4712e6d6f631ba26063986161709f260e9566f95
+r           r-jupyter/jupyter.notifications             c54b10782816d65004124ce766a491e24fee8361
+r           r-jupyter/jupyter.statusbar                 057bc1d1fb6803aa47396b2c615dbb943ecd1dc5
+r           r-jupyter/jupyter                           a85c33bb8c377dc572e1c1a8ed0a5dedc9d2c1b7
 extension   r-jupyter/jupyterlab-frontend-capabilities  b499415c3d9b55fb2977be3f7158437835f9dcca
-extension   r-jupyter/jupyterlab-r-errors               c645c61319c1937c40a703263c3119c725d4201a
+extension   r-jupyter/jupyterlab-r-errors               2018b2984f10e21dad704c77d2b35a0865d4d082
 extension   r-jupyter/jupyterlab-r-display              98d46caa19fdcd056de650642a9e89abbd889a06
 extension   r-jupyter/jupyterlab-r-notifications        634856a88e11aa1c2b5a844018d2710619153c80
 extension   r-jupyter/jupyterlab-r-statusbar            68892039b698ff8bcc7a1416148f930727748bec
