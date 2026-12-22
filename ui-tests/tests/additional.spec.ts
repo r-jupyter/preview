@@ -45,6 +45,9 @@ async function run(page: IJupyterLabPageFixture, start: string) {
 test.use({ autoGoto: false });
 
 test('the additional features', async ({ page, tmpPath }) => {
+  // Its computations, long enough to show their progress, take most of a
+  // minute by themselves.
+  test.setTimeout(240000);
   await page.goto();
   await page.contents.uploadFile(
     path.resolve(__dirname, '..', '..', NOTEBOOK),
