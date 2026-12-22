@@ -22,7 +22,9 @@ versions will have their own demo; this repository is not it.
   and the notebook runs on the kernel.
 - `ui-tests/tests/preview.spec.ts`: the notebook in JupyterLab, cell by
   cell, and what each feature shows there.
-- `preview.ipynb`: the tour, in R, one section per feature;
+- `preview.ipynb`: the tour, in R, one section per feature. `pixi run
+  preview` opens a copy, in `.build/notebooks/`, so a run leaves the
+  notebooks unchanged;
   `additional.ipynb`, the tour of the additional features
   (`ui-tests/tests/additional.spec.ts`).
 - `ui-tests/tests/settings.spec.ts`: a setting of JupyterLab, where progress
