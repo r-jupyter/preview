@@ -166,6 +166,10 @@ def check_additional():
         (l for l in listing.splitlines() if "@r-jupyter/jupyterlab-htmlwidget " in l), ""
     )
     check("enabled" in line and "OK" in line, "@r-jupyter/jupyterlab-htmlwidget is enabled")
+    line = next(
+        (l for l in listing.splitlines() if "@r-jupyter/jupyterlab-progress " in l), ""
+    )
+    check("enabled" in line and "OK" in line, "@r-jupyter/jupyterlab-progress is enabled")
 
     notebook, code, out = run_notebook("additional.ipynb")
 
@@ -196,6 +200,17 @@ def check_additional():
         if m.get("model_name") == "FloatTextModel"
     ]
     check(68 in texts, "dlink() converts 20 \u00b0C to 68 \u00b0F")
+
+    # Progress goes to the frontend, never to the output: no text bar.
+    check(not outputs(code, "purrr::walk("), "purrr's progress leaves no output")
+    result = "".join(
+        o.get("data", {}).get("text/plain", "")
+        for o in outputs(code, "squares <- function(")
+    )
+    check(
+        result.strip() == "[1] 22140",
+        "progressr's progress leaves only the result",
+    )
 
     # Without the extension's announcement, an htmlwidget says what it needs.
     check(bool(outputs(code, "DT::datatable(")), "an htmlwidget shows")

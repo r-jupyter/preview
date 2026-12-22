@@ -173,11 +173,14 @@ pixi run -e additional preview
 | --- | --- | --- |
 | Jupyter widgets | [jupyter.widgets](https://github.com/r-jupyter/jupyter.widgets) | [jupyterlab_widgets](https://github.com/jupyter-widgets/ipywidgets), as for Python |
 | htmlwidgets | [jupyter.htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets) | [jupyterlab-r-htmlwidget](https://github.com/r-jupyter/jupyterlab-r-htmlwidget) |
+| Cell progress | [jupyter.progress](https://github.com/r-jupyter/jupyter.progress) | [jupyterlab-r-progress](https://github.com/r-jupyter/jupyterlab-r-progress) |
 
 jupyter.widgets has the widgets of ipywidgets, as R6 objects in sync with
 the page, and `interact()`, which makes controls for a function's arguments
 and shows what it prints and plots. jupyter.htmlwidgets shows htmlwidgets,
-such as DT tables or leaflet maps, live.
+such as DT tables or leaflet maps, live. jupyter.progress is a progressr
+handler: progress reported with progressr, or with cli and purrr through
+it, shows as a thin bar on the cell that runs, and nothing in its output.
 
 They come from their repositories, at the commits in
 [pins-additional.txt](pins-additional.txt). The core environment doesn't
