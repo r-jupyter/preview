@@ -177,3 +177,30 @@ test('@media the preview notebook', async ({ page, tmpPath }) => {
   await page.waitForTimeout(300);
   await error.screenshot({ path: path.join(DOCS, 'error.png') });
 });
+
+// In the additional environment: `pixi run -e additional media`.
+test('@media progress', async ({ page, tmpPath }) => {
+  test.skip(process.env.PREVIEW_SET !== 'additional', 'needs jupyter.progress');
+  const notebook = 'additional.ipynb';
+  await page.goto();
+  await page.contents.uploadFile(
+    path.resolve(__dirname, '..', '..', notebook),
+    `${tmpPath}/${notebook}`
+  );
+  await page.notebook.openByPath(`${tmpPath}/${notebook}`);
+  await page.notebook.activate(notebook);
+  await page.evaluate(() =>
+    (window as any).jupyterapp.commands.execute(
+      'application:toggle-left-area'
+    )
+  );
+  await page.locator('#jp-main-statusbar').getByText('Idle').waitFor();
+  await run(page, 'progressr::handlers(jupyter');
+  await run(page, 'squares <- function(');
+  const toast = page.locator('.Toastify__toast');
+  const index = await scrollTo(page, 'progressr::handlers(\n');
+  await page.notebook.selectCells(index);
+  await page.keyboard.press('Control+Enter');
+  await toast.filter({ hasText: /Squaring \d+ \([4-7]\d%\)/ }).waitFor();
+  await page.screenshot({ path: path.join(DOCS, 'progress.png') });
+});

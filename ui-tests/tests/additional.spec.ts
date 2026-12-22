@@ -105,6 +105,23 @@ test('the additional features', async ({ page, tmpPath }) => {
     )
   ).toHaveText('[1] 22140');
 
+  // The same progress on the cell and as a notification, which says how it
+  // ended.
+  const toast = (text: string | RegExp) =>
+    page.locator('.Toastify__toast').filter({ hasText: text });
+  const both = await cellIndex(page, 'progressr::handlers(\n');
+  await page.notebook.selectCells(both);
+  await page.keyboard.press('Control+Enter');
+  await expect(toast(/Squares: Squaring \d+ \(\d+%\)/)).toBeVisible({
+    timeout: 30000
+  });
+  await expect(cell(page, both).locator('.jp-r-ProgressBar')).toHaveCount(1);
+  await expect(toast(/Squares: done in/)).toBeVisible({ timeout: 30000 });
+
+  // An error stops it.
+  await run(page, 'roots <- function(');
+  await expect(toast(/Squares: stopped after/)).toBeVisible();
+
   // An htmlwidget, live, in a frame of its own.
   const table = await run(page, 'DT::datatable(');
   await expect(
