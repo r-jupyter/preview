@@ -7,12 +7,12 @@ kernel      jupyter-xeus/xeus-r                         747f9341a454f573a8948101
 r           r-jupyter/hera                              07107667bda3f7964700998e87a3d17305293d36
 r           r-jupyter/jupyter.display                   1f5852f2eefe73c64c6e842910d925e3486a672f
 r           r-jupyter/jupyter.errors                    534c45911f7a20728d52347b3669bdb61fc318f9
-r           r-jupyter/jupyter.notifications             ce986f26862f048881968e34cab1b1c3e0983933
-r           r-jupyter/jupyter.statusbar                 eecd75f3997fa1a8cc6fcef39e6172d9d84ace62
+r           r-jupyter/jupyter.notifications             35c007c01b9bf60c86d8c2a19cbcac8b45f5a418
+r           r-jupyter/jupyter.statusbar                 c861d97be0c82c71bc464e61468145bc67a8d682
 r           r-jupyter/jupyter                           eda2ff3af96c1bc9300081b69c5bbaeee3d7eb62
 extension   r-jupyter/jupyterlab-frontend-capabilities  b499415c3d9b55fb2977be3f7158437835f9dcca
 extension   r-jupyter/jupyterlab-r-errors               c645c61319c1937c40a703263c3119c725d4201a
 extension   r-jupyter/jupyterlab-r-display              98d46caa19fdcd056de650642a9e89abbd889a06
-extension   r-jupyter/jupyterlab-r-notifications        66cfd3d89c682f0df0889fc9024dcb174e3f79e0
-extension   r-jupyter/jupyterlab-r-statusbar            572f43b1da59fe07822b9077a34aa9e388ae694a
+extension   r-jupyter/jupyterlab-r-notifications        634856a88e11aa1c2b5a844018d2710619153c80
+extension   r-jupyter/jupyterlab-r-statusbar            68892039b698ff8bcc7a1416148f930727748bec
 extension   r-jupyter/jupyterlab-r                      9234978bad8e18a5517711d3f01e7a41085667f5
