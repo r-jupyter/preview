@@ -14,6 +14,28 @@ import * as path from 'path';
 
 const MEDIA_DIR = process.env.MEDIA_DIR ?? '';
 
+/**
+ * jupyter.progress's article about writing a handler, handler.Rmd: its figure
+ * runs the code of its chunks, rather than a copy.
+ */
+const HANDLER_ARTICLE = process.env.HANDLER_ARTICLE ?? '';
+
+/** The code of these chunks of an R Markdown file. */
+function chunks(file: string, labels: string[]) {
+  const source = fs.readFileSync(file, 'utf-8');
+  return labels
+    .map(label => {
+      const found = source.match(
+        new RegExp('```\\{r ' + label + '\\}\\n([^]*?)```')
+      );
+      if (found === null) {
+        throw new Error(`No chunk ${label} in ${file}`);
+      }
+      return found[1];
+    })
+    .join('\n');
+}
+
 const THEMES = { light: 'JupyterLab Light', dark: 'JupyterLab Dark' };
 
 const FIT = `fit_models <- function(n) {
@@ -197,6 +219,36 @@ for (const [mode, theme] of Object.entries(THEMES)) {
     await toast(page, /\(6\d%\)/).waitFor({ timeout: 30000 });
     await screenshot(page, 'jupyter.progress/everywhere', true);
     await finished(page, 2);
+  });
+
+  test(`@media articles, a handler of your own, ${mode}`, async ({
+    page,
+    tmpPath
+  }) => {
+    test.skip(
+      MEDIA_DIR === '' || HANDLER_ARTICLE === '',
+      'needs MEDIA_DIR and HANDLER_ARTICLE'
+    );
+    await open(page, tmpPath, theme, [
+      chunks(HANDLER_ARTICLE, ['html', 'output', 'handler', 'use']),
+      'use_html_progress()',
+      `${FIT}\nfit_models(100)`
+    ]);
+    for (const index of [0, 1]) {
+      await start(page, index);
+      await finished(page, index);
+    }
+    // The article shows the code of the package: the figure, what it does.
+    await page.addStyleTag({
+      content:
+        '.jp-Cell[data-windowed-list-index="0"] { display: none !important; }'
+    });
+    await start(page, 2);
+    const output = cell(page, 2).locator('.jp-OutputArea-output');
+    await output.getByText(/^\s*6\d\/100/).waitFor({ timeout: 30000 });
+    await screenshot(page, 'jupyter.progress/handler');
+    await finished(page, 2);
+    await expect(output).toHaveCount(0);
   });
 
   test(`@media articles, jupyter.notifications, ${mode}`, async ({
