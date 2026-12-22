@@ -197,10 +197,16 @@ test('@media progress', async ({ page, tmpPath }) => {
   await page.locator('#jp-main-statusbar').getByText('Idle').waitFor();
   await run(page, 'progressr::handlers(jupyter');
   await run(page, 'squares <- function(');
-  const toast = page.locator('.Toastify__toast');
-  const index = await scrollTo(page, 'progressr::handlers(\n');
+  await run(page, 'progressr::handlers(\n');
+  const index = await scrollTo(
+    page,
+    'progressr::handlers(\n  jupyter.progress::handler_jupyter_statusbar('
+  );
   await page.notebook.selectCells(index);
   await page.keyboard.press('Control+Enter');
-  await toast.filter({ hasText: /Squaring \d+ \([4-7]\d%\)/ }).waitFor();
+  await page
+    .locator('.Toastify__toast')
+    .filter({ hasText: /Squaring \d+ \([4-7]\d%\)/ })
+    .waitFor();
   await page.screenshot({ path: path.join(DOCS, 'progress.png') });
 });
