@@ -3,13 +3,13 @@
 # `pixi run pin` writes the commit of each main branch here.
 #
 # kind      repository                                  commit
-kernel      jupyter-xeus/xeus-r                         e720ce88f9a511e8b92115347f034ec921716c9d
-r           r-jupyter/hera                              d60124dce6289cccc8f37d9658ef71794d225ce2
-r           r-jupyter/jupyter.display                   0d9eae28b55fa691fcc7fe5bd9bd6c4ff703279c
+kernel      jupyter-xeus/xeus-r                         da2309ed235f652c8996734299419b4ecc4e70e2
+r           r-jupyter/hera                              355dca87737237ffcc928f0df6a6b1d2e31c1a03
+r           r-jupyter/jupyter.display                   591f5826283f2e40ac33f547fd26fa06c4146342
 r           r-jupyter/jupyter.errors                    4712e6d6f631ba26063986161709f260e9566f95
 r           r-jupyter/jupyter.notifications             c54b10782816d65004124ce766a491e24fee8361
 r           r-jupyter/jupyter.statusbar                 057bc1d1fb6803aa47396b2c615dbb943ecd1dc5
-r           r-jupyter/jupyter                           a85c33bb8c377dc572e1c1a8ed0a5dedc9d2c1b7
+r           r-jupyter/jupyter                           9c34b166402dacf48498c1b9c60894618a45533d
 extension   r-jupyter/jupyterlab-frontend-capabilities  b499415c3d9b55fb2977be3f7158437835f9dcca
 extension   r-jupyter/jupyterlab-r-errors               2018b2984f10e21dad704c77d2b35a0865d4d082
 extension   r-jupyter/jupyterlab-r-display              98d46caa19fdcd056de650642a9e89abbd889a06
