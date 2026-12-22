@@ -3,7 +3,7 @@
 # after pins.txt, in this order, at these commits.
 #
 # kind      repository                                  commit
-r           r-jupyter/jupyter.widgets                   93cde21ea8865eff5093d83f637eb3322eadb954
+r           r-jupyter/jupyter.widgets                   5047fdb10e16c5e18d2186038e1c3a14abecd688
 r           r-jupyter/jupyter.htmlwidgets               54edb061fe94358ae8ae6b4bb4ac902c6a415472
 r           r-jupyter/jupyter.progress                  77c7dfb0d7e3c21cdf1f725da0caa32e450bd7ae
 extension   r-jupyter/jupyterlab-r-htmlwidget           bde4885ef3a48ef1c15214072b18293c55e3be05
