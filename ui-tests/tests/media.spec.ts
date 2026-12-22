@@ -195,18 +195,17 @@ test('@media progress', async ({ page, tmpPath }) => {
     )
   );
   await page.locator('#jp-main-statusbar').getByText('Idle').waitFor();
-  await run(page, 'progressr::handlers(jupyter');
+  await run(page, 'jupyter::setup("progress")');
   await run(page, 'squares <- function(');
-  await run(page, 'progressr::handlers(\n');
   const index = await scrollTo(
     page,
-    'progressr::handlers(\n  jupyter.progress::handler_jupyter_statusbar('
+    'jupyter.progress::cell_progress(c("cell", "notifications", "statusbar"))'
   );
   await page.notebook.selectCells(index);
   await page.keyboard.press('Control+Enter');
   await page
     .locator('.Toastify__toast')
-    .filter({ hasText: /Squaring \d+ \([4-7]\d%\)/ })
+    .filter({ hasText: /Squaring \d+ \([67]\d%\)/ })
     .waitFor();
   await page.screenshot({ path: path.join(DOCS, 'progress.png') });
 });

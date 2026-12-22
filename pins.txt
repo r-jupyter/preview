@@ -9,7 +9,7 @@ r           r-jupyter/jupyter.display                   1f5852f2eefe73c64c6e8429
 r           r-jupyter/jupyter.errors                    534c45911f7a20728d52347b3669bdb61fc318f9
 r           r-jupyter/jupyter.notifications             35c007c01b9bf60c86d8c2a19cbcac8b45f5a418
 r           r-jupyter/jupyter.statusbar                 c861d97be0c82c71bc464e61468145bc67a8d682
-r           r-jupyter/jupyter                           eda2ff3af96c1bc9300081b69c5bbaeee3d7eb62
+r           r-jupyter/jupyter                           8aa7048287d8dd5d8496d2587bdd7c47dba2537b
 extension   r-jupyter/jupyterlab-frontend-capabilities  b499415c3d9b55fb2977be3f7158437835f9dcca
 extension   r-jupyter/jupyterlab-r-errors               c645c61319c1937c40a703263c3119c725d4201a
 extension   r-jupyter/jupyterlab-r-display              98d46caa19fdcd056de650642a9e89abbd889a06

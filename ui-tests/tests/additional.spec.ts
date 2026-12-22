@@ -45,6 +45,9 @@ async function run(page: IJupyterLabPageFixture, start: string) {
 test.use({ autoGoto: false });
 
 test('the additional features', async ({ page, tmpPath }) => {
+  // Its computations, long enough to show their progress, take most of a
+  // minute by themselves.
+  test.setTimeout(240000);
   await page.goto();
   await page.contents.uploadFile(
     path.resolve(__dirname, '..', '..', NOTEBOOK),
@@ -79,7 +82,7 @@ test('the additional features', async ({ page, tmpPath }) => {
 
   // Progress: a bar on the cell while it runs, gone when it ends, and
   // nothing in its output.
-  await run(page, 'progressr::handlers(');
+  await run(page, 'jupyter::setup("progress")');
   for (const start of ['purrr::walk(', 'squares <- function(']) {
     const index = await cellIndex(page, start);
     await page.notebook.selectCells(index);
@@ -109,28 +112,31 @@ test('the additional features', async ({ page, tmpPath }) => {
   // ended.
   const toast = (text: string | RegExp) =>
     page.locator('.Toastify__toast').filter({ hasText: text });
-  const both = await cellIndex(page, 'progressr::handlers(\n');
+  const both = await cellIndex(
+    page,
+    'jupyter.progress::cell_progress(c("cell", "notifications"))'
+  );
   await page.notebook.selectCells(both);
   await page.keyboard.press('Control+Enter');
-  await expect(toast(/Squares: Squaring \d+ \(\d+%\)/)).toBeVisible({
+  await expect(toast(/Running R code: Squaring \d+ \(\d+%\)/)).toBeVisible({
     timeout: 30000
   });
   await expect(cell(page, both).locator('.jp-r-ProgressBar')).toHaveCount(1);
-  await expect(toast(/Squares: done in/)).toBeVisible({ timeout: 30000 });
+  await expect(toast(/Running R code: done in/)).toBeVisible({ timeout: 30000 });
 
   // An error stops it.
   await run(page, 'roots <- function(');
-  await expect(toast(/Squares: stopped after/)).toBeVisible();
+  await expect(toast(/Running R code: stopped after/)).toBeVisible();
 
   // And in the status bar, while it runs.
   const inStatusBar = page.locator('#jp-main-statusbar .jp-r-StatusItem');
   const three = await cellIndex(
     page,
-    'progressr::handlers(\n  jupyter.progress::handler_jupyter_statusbar('
+    'jupyter.progress::cell_progress(c("cell", "notifications", "statusbar"))'
   );
   await page.notebook.selectCells(three);
   await page.keyboard.press('Control+Enter');
-  await expect(inStatusBar).toHaveText(/^Squares: \d+%$/, { timeout: 30000 });
+  await expect(inStatusBar).toHaveText(/^Running R code: \d+%$/, { timeout: 30000 });
   await expect(inStatusBar.getByRole('progressbar')).toHaveCount(1);
   await expect(cell(page, three).locator('.jp-r-ProgressBar')).toHaveCount(1);
   await expect(inStatusBar).toHaveCount(0, { timeout: 30000 });
