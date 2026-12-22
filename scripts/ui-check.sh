@@ -14,8 +14,8 @@ else
 fi
 # The README's media are `pixi run media`.
 if [[ "${PREVIEW_SET:-}" == "additional" ]]; then
-    spec=tests/additional.spec.ts
+    specs=(tests/additional.spec.ts tests/settings.spec.ts)
 else
-    spec=tests/preview.spec.ts
+    specs=(tests/preview.spec.ts)
 fi
-jlpm playwright test --grep-invert @media "$spec" "$@"
+jlpm playwright test --grep-invert @media "${specs[@]}" "$@"
