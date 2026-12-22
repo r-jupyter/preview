@@ -180,7 +180,11 @@ the page, and `interact()`, which makes controls for a function's arguments
 and shows what it prints and plots. jupyter.htmlwidgets shows htmlwidgets,
 such as DT tables or leaflet maps, live. jupyter.progress is a progressr
 handler: progress reported with progressr, or with cli and purrr through
-it, shows as a thin bar on the cell that runs, and nothing in its output.
+it, shows as a thin bar on the cell that runs, and nothing in its output. A
+long computation can also show as a notification, which says how it ended, and
+in the status bar.
+
+![Progress as a bar on the cell, as a notification and in the status bar](docs/progress.png)
 
 They come from their repositories, at the commits in
 [pins-additional.txt](pins-additional.txt). The core environment doesn't
