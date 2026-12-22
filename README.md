@@ -232,6 +232,6 @@ widgets, which R and the page both change, and an htmlwidget.
 
 `pixi run media` takes the screenshots above again, the same way.
 
-CI runs both on Linux, and every week on macOS, in both environments, with the pinned
-commits and with the main branches, each week and on each change: it is where the repositories are
-tested together.
+CI runs both on Linux, in both environments, with the pinned commits and with
+the main branches, on each change and each week, when it runs on macOS too: it
+is where the repositories are tested together.
