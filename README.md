@@ -2,7 +2,7 @@
 
 Try what [r-jupyter](https://github.com/r-jupyter) has merged but not
 released yet, on your own computer: the
-[xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel, built from source,
+[xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel, as released,
 with the R packages and the JupyterLab extensions around it, and a notebook
 that shows them.
 
@@ -43,14 +43,13 @@ pixi run preview
 
 The first time, this:
 
-1. installs R, JupyterLab and the build tools into `.pixi/`;
-2. builds xeus-r from source, and installs the R packages and the
-   JupyterLab extensions at the commits in [pins.txt](pins.txt);
+1. installs R, JupyterLab, and the released xeus-r and hera into `.pixi/`;
+2. installs the R packages and the JupyterLab extensions at the commits in [pins.txt](pins.txt);
 3. starts JupyterLab, and opens a copy of `preview.ipynb` in your browser.
    What you run and change there is not kept: each preview starts from the
    notebook again.
 
-It takes a few minutes, mostly building xeus-r. The next times, it starts
+It takes a few minutes. The next times, it starts
 JupyterLab right away.
 
 In the notebook, run the cells one by one (<kbd>Shift</kbd>+<kbd>Enter</kbd>),
