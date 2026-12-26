@@ -4,12 +4,13 @@ Instructions for coding agents and contributors. This file is public.
 
 ## What this is
 
-A preview of what r-jupyter has merged but not released: xeus-r built
-from source, the R packages and the JupyterLab extensions, installed
-together in a pixi environment, with `preview.ipynb` to show them. Released
+A preview of what r-jupyter has merged but not released: the R packages and
+the JupyterLab extensions, installed together in a pixi environment, with
+the released xeus-r and hera, from conda-forge, with `preview.ipynb` to show them. Released
 versions will have their own demo; this repository is not it.
 
-- `pins.txt`: each component, in install order, at a commit.
+- `pins.txt`: each component that is not released, in install order, at a
+  commit.
 - Two pixi environments: `default`, the core features, those
   `library(jupyter)` attaches, and `additional`, the core features and
   the packages a notebook attaches on its own, such as jupyter.widgets and
@@ -53,4 +54,4 @@ versions will have their own demo; this repository is not it.
 - A component joins when its R package and its extension are both merged:
   in the core environment if `library(jupyter)` attaches it, in the
   additional one otherwise.
-  It leaves for the demo once released.
+  Once released, it leaves the pins, and comes from conda-forge.

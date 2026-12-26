@@ -4,16 +4,10 @@ channels = ["conda-forge"]
 platforms = ["linux-64", "osx-64", "osx-arm64"]
 
 [dependencies]
-# Building xeus-r, which isn't on conda-forge in a recent enough version yet.
-cmake = "*"
-ninja = "*"
-make = "*"
-cxx-compiler = "*"
-xeus = ">=7.0.0"
-xeus-zmq = ">=5.0.0,<6"
-nlohmann_json = "*"
-r-cpp11 = "*"
-# R, and the packages that xeus-r and the r-jupyter packages import.
+# The kernel, and hera, its package for R code: the released ones.
+xeus-r = ">=1.0.0,<2"
+r-hera = ">=1.0.0,<2"
+# R, and the packages that the r-jupyter packages import.
 r-base = ">=4.6"
 r-base64enc = "*"
 r-cli = "*"
@@ -47,7 +41,7 @@ R_ENVIRON_USER = "/dev/null"
 R_PROFILE_USER = "/dev/null"
 
 [tasks]
-setup = { cmd = "bash scripts/setup.sh", description = "Build xeus-r, install the R packages and the JupyterLab extensions of pins.txt" }
+setup = { cmd = "bash scripts/setup.sh", description = "Install the R packages and the JupyterLab extensions of pins.txt" }
 preview = { cmd = "bash scripts/preview.sh", depends-on = ["setup"], description = "Open the preview notebook in JupyterLab" }
 check = { cmd = "bash scripts/check.sh", depends-on = ["setup"], description = "Run the preview notebook, and check that everything is installed" }
 ui-check = { cmd = "bash scripts/ui-check.sh", depends-on = ["setup"], description = "Run the preview notebook in JupyterLab, with Playwright" }
