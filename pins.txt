@@ -5,7 +5,7 @@
 # xeus-r and hera are released: they come from conda-forge (pixi.toml).
 #
 # kind      repository                                  commit
-r           r-jupyter/jupyter.display                   d47281194c7150ae936806f84c5424675ee52451
+r           r-jupyter/jupyter.display                   5d80bf2bedecfca2dbe07c6e971e67d49e9c78c9
 r           r-jupyter/jupyter.errors                    935fd014bc792ff452e831337997693c32d8ed9a
 r           r-jupyter/jupyter.notifications             3ca5aca7a1d09062278e2295f271697fdabd8ef7
 r           r-jupyter/jupyter.statusbar                 3499c7858b2936b7613eeb63b6a6be7de63c0a11
