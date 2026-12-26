@@ -30,6 +30,8 @@ versions will have their own demo; this repository is not it.
   (`ui-tests/tests/additional.spec.ts`).
 - `ui-tests/tests/settings.spec.ts`: a setting of JupyterLab, where progress
   shows, and the R option that follows it.
+- `ui-tests/tests/display.spec.ts`: the figures of jupyter.display's article,
+  from its demo notebook: as below, with `TABLES_NOTEBOOK=<file>` too.
 - `ui-tests/tests/articles.spec.ts`: the figures about progress of the
   articles of jupyter.progress, jupyter.notifications and jupyter.statusbar,
   with `MEDIA_DIR=<folder> pixi run -e additional media`.
