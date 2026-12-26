@@ -31,7 +31,8 @@ const FIGURES: Record<string, [string, string]> = {
   html: ['library(htmltools)', 'library(htmltools)'],
   gt: ['library(gt)', 'library(gt)'],
   switch: ['display_disable(', 'display_enable('],
-  correlations: ['display_use(', 'display_use(']
+  correlations: ['display_use(', 'display_use('],
+  methods: ['display_methods(', 'display_methods(']
 };
 
 test.use({
