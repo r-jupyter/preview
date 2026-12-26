@@ -39,7 +39,6 @@ extensions = subprocess.run(
 )
 listing = extensions.stdout + extensions.stderr
 for name in [
-    "@r-jupyter/jupyterlab-frontend-capabilities",
     "@r-jupyter/jupyterlab-display",
     "@r-jupyter/jupyterlab-errors",
     "@r-jupyter/jupyterlab-notifications",

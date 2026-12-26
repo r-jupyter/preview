@@ -250,7 +250,9 @@ test('two pages on a kernel: the latest change wins', async ({
   await other.goto(`${baseURL}/lab/workspaces/other`);
   await other.locator('#jupyterlab-splash').waitFor({ state: 'detached' });
   await openByPath(other, `${tmpPath}/pages.ipynb`);
-  const connections = 'cat(length(hera::frontend_capabilities()))';
+  // Each page shares the settings on one connection.
+  const connections =
+    'cat(sum(vapply(hera::frontend_capabilities(), function(x) "r-jupyter.settings" %in% names(x), NA)))';
   await expect.poll(() => run(page, 'pages.ipynb', connections)).toBe('2');
 
   await choose(other, 'In the status bar');
@@ -260,12 +262,15 @@ test('two pages on a kernel: the latest change wins', async ({
 
   // The first page still has the old setting: what else it announces doesn't
   // bring it back.
-  await page.evaluate(() =>
-    (window as any).jupyterapp.commands.execute(
-      'frontend-capabilities:register',
-      { name: 'test.target', protocols: [1] }
-    )
-  );
+  await page.evaluate(() => {
+    const panel = (window as any).jupyterapp.shell.currentWidget;
+    panel.sessionContext.session.kernel
+      .createComm('r-jupyter.frontend-capabilities')
+      .open({
+        version: 1,
+        capabilities: { 'test.target': { protocols: [1] } }
+      });
+  });
   await expect
     .poll(() =>
       run(page, 'pages.ipynb', 'cat(hera::frontend_has("test.target"))')
