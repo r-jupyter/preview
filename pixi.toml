@@ -54,8 +54,11 @@ pin = { cmd = "bash scripts/pin.sh", description = "Pin the current main branch 
 [feature.additional.dependencies]
 jupyterlab_widgets = ">=3.0.15,<4"
 r-digest = "*"
+r-dplyr = "*"
 r-dt = "*"
+r-gt = "*"
 r-httpuv = "*"
+r-pillar = "*"
 r-progressr = "*"
 r-purrr = "*"
 
