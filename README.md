@@ -98,7 +98,7 @@ features](#additional-features): `pixi run -e additional preview`.
 | Tables and HTML | [jupyter.display](https://github.com/r-jupyter/jupyter.display) | [jupyterlab-r-display](https://github.com/r-jupyter/jupyterlab-r-display), optional |
 | Notifications | [jupyter.notifications](https://github.com/r-jupyter/jupyter.notifications) | [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications) |
 | Status bar items | [jupyter.statusbar](https://github.com/r-jupyter/jupyter.statusbar) | [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar) |
-| What works in this notebook | [jupyter](https://github.com/r-jupyter/jupyter), [hera](https://github.com/r-jupyter/hera) | [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities) |
+| What works in this notebook | [jupyter](https://github.com/r-jupyter/jupyter), [hera](https://github.com/r-jupyter/hera) | what the extensions above announce |
 
 It also installs [jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r),
 which will install all the extensions in one line once they are released. The

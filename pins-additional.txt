@@ -4,7 +4,7 @@
 #
 # kind      repository                                  commit
 r           r-jupyter/jupyter.widgets                   5047fdb10e16c5e18d2186038e1c3a14abecd688
-r           r-jupyter/jupyter.htmlwidgets               54edb061fe94358ae8ae6b4bb4ac902c6a415472
+r           r-jupyter/jupyter.htmlwidgets               4ab1c91b0e25d7140889520c9aaf6907e08876a7
 r           r-jupyter/jupyter.progress                  77c7dfb0d7e3c21cdf1f725da0caa32e450bd7ae
-extension   r-jupyter/jupyterlab-r-htmlwidget           bde4885ef3a48ef1c15214072b18293c55e3be05
-extension   r-jupyter/jupyterlab-r-progress             3b61fe73ec866e849445fd35c9bd52b02754abf2
+extension   r-jupyter/jupyterlab-r-htmlwidget           b6da5c0e3a3cbc1ee9ec13840091b65e8b482450
+extension   r-jupyter/jupyterlab-r-progress             487519796ba17d3d6f180fe01909bbe05fc078a6
