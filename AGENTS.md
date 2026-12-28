@@ -6,7 +6,7 @@ Instructions for coding agents and contributors. This file is public.
 
 A preview of what r-jupyter has merged but not released: the R packages and
 the JupyterLab extensions, installed together in a pixi environment, with
-the released xeus-r and hera, from conda-forge, with `preview.ipynb` to show them. Released
+those that are released, from conda-forge, and `preview.ipynb` to show them. Released
 versions will have their own demo; this repository is not it.
 
 - `pins.txt`: each component that is not released, in install order, at a

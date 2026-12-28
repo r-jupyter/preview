@@ -43,8 +43,8 @@ pixi run preview
 
 The first time, this:
 
-1. installs R, JupyterLab, and the released xeus-r and hera into `.pixi/`;
-2. installs the R packages and the JupyterLab extensions at the commits in [pins.txt](pins.txt);
+1. installs R, JupyterLab, xeus-r, and the R packages and extensions that are released into `.pixi/`;
+2. installs the others at the commits in [pins.txt](pins.txt);
 3. starts JupyterLab, and opens a copy of `preview.ipynb` in your browser.
    What you run and change there is not kept: each preview starts from the
    notebook again.
@@ -155,7 +155,8 @@ An R error shows as a panel, with its chained causes and the backtrace:
 
 ![An R error with its cause and backtrace](docs/error.png)
 
-Each comes from its repository, at the commit in [pins.txt](pins.txt).
+What is released comes from conda-forge, and the rest from its repository, at
+the commit in [pins.txt](pins.txt).
 Progress comes later
 ([#6](https://github.com/r-jupyter/preview/issues/6)).
 
@@ -204,7 +205,7 @@ environment, with `pins-additional.txt`. `pixi run
 preview` runs it too.
 
 To try what is merged now, rather than what is pinned, with the main branch
-of each repository:
+of each repository in the pins:
 
 ```bash
 PREVIEW_PINS=main pixi run setup
