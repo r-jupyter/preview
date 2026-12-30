@@ -17,6 +17,10 @@ versions will have their own demo; this repository is not it.
   jupyter.htmlwidgets, with `pins-additional.txt` and `additional.ipynb`.
   `PREVIEW_SET=additional`, set by the environment, switches the scripts
   to them. The core environment never installs the additional components.
+- The kernel and hera are the released ones in the core environment. The
+  additional one builds those of their main branches, over the released ones,
+  as jupyter.completion needs 1.1.0. Once 1.1.0 is on conda-forge, remove these
+  two pins, `install_kernel()` and what it builds with in `pixi.toml`.
 - `scripts/setup.sh`: installs them into the environment, skipping those
   already at their commit (stamps in `$CONDA_PREFIX/share/r-jupyter-preview`).
 - `scripts/check.py`: what CI checks without a frontend: what is installed,

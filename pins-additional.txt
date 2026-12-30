@@ -5,11 +5,17 @@
 # jupyterlab-r-errors is released, and comes from conda-forge in the core
 # environment. The links in its panels aren't, so it is here until 0.2.0.
 #
+# The kernel and hera are those of their main branches here, installed over the
+# released ones: jupyter.completion needs their 1.1.0, not released yet.
+#
 # kind      repository                                  commit
+kernel      jupyter-xeus/xeus-r                         236aded82f167bccee2e98a944cc63ddfbaa7f50
+r           r-jupyter/hera                              583427dba5592c4c8a5f2c2936b89ed6d269b370
 r           r-jupyter/jupyter.widgets                   5047fdb10e16c5e18d2186038e1c3a14abecd688
 r           r-jupyter/jupyter.htmlwidgets               4ab1c91b0e25d7140889520c9aaf6907e08876a7
 r           r-jupyter/jupyter.progress                  77c7dfb0d7e3c21cdf1f725da0caa32e450bd7ae
 r           r-jupyter/jupyter.run                       e2a8f118d45fbbc40dfc5a42d4bedc78087b9703
+r           r-jupyter/jupyter.completion                5125fe6d8d9dd16f2fcd8f8c90ba190f330f6f9c
 extension   r-jupyter/jupyterlab-r-htmlwidget           b6da5c0e3a3cbc1ee9ec13840091b65e8b482450
 extension   r-jupyter/jupyterlab-r-progress             487519796ba17d3d6f180fe01909bbe05fc078a6
 extension   r-jupyter/jupyterlab-r-run                  7e7735ac3688238a2f0650813c6a8987616b0fe1

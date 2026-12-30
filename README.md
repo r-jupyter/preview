@@ -2,7 +2,7 @@
 
 Try what [r-jupyter](https://github.com/r-jupyter) has merged but not
 released yet, on your own computer: the
-[xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel, as released,
+[xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel,
 with the R packages and the JupyterLab extensions around it, and a notebook
 that shows them.
 
@@ -163,7 +163,7 @@ Progress comes later
 ## Additional features
 
 Some packages are not part of `library(jupyter)`: a notebook attaches them
-when it needs them, and they need JupyterLab extensions of their own. They
+when it needs them, and most need JupyterLab extensions of their own. They
 have an environment of their own too, with the core features and them, and
 a notebook, `additional.ipynb`:
 
@@ -177,6 +177,7 @@ pixi run -e additional preview
 | htmlwidgets | [jupyter.htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets) | [jupyterlab-r-htmlwidget](https://github.com/r-jupyter/jupyterlab-r-htmlwidget) |
 | Cell progress | [jupyter.progress](https://github.com/r-jupyter/jupyter.progress) | [jupyterlab-r-progress](https://github.com/r-jupyter/jupyterlab-r-progress) |
 | Clickable code | [jupyter.run](https://github.com/r-jupyter/jupyter.run) | [jupyterlab-r-run](https://github.com/r-jupyter/jupyterlab-r-run) |
+| Code completion | [jupyter.completion](https://github.com/r-jupyter/jupyter.completion) | none needed |
 
 jupyter.widgets has the widgets of ipywidgets, as R6 objects in sync with
 the page, and `interact()`, which makes controls for a function's arguments
@@ -190,6 +191,12 @@ in the status bar.
 jupyter.run makes links of code in outputs: a click runs it in a new cell. Links of
 a saved or shared notebook only insert the cell. The panels of errors have such
 links too, for the code that an error says to run.
+
+jupyter.completion completes code from what is in the R session: the columns of a
+pipeline, the arguments that go through `...`, the members of objects. Packages
+can complete the arguments of their own functions. It needs xeus-r and hera
+1.1.0, which aren't released: this environment builds the kernel, which takes a
+few minutes more the first time. The core environment has the released ones.
 
 ![Progress as a bar on the cell, as a notification and in the status bar](docs/progress.png)
 
@@ -242,7 +249,8 @@ runs it in JupyterLab, with [Playwright](https://playwright.dev), and checks
 what each feature shows there: what the frontend tells the kernel, the
 tables and HTML, the notifications, the status bar, also on a page opened later, and the error
 panel. With `-e additional`, both run `additional.ipynb`, and check the
-widgets, which R and the page both change, an htmlwidget, and the links that run code.
+widgets, which R and the page both change, an htmlwidget, the links that run
+code, and code completion.
 
 `pixi run media` takes the screenshots above again, the same way.
 

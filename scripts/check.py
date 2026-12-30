@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 import nbformat
+from jupyter_client.manager import start_new_kernel
 from nbclient import NotebookClient
 
 root = Path(__file__).resolve().parent.parent
@@ -153,6 +154,28 @@ def check_core():
 WIDGET_VIEW = "application/vnd.jupyter.widget-view+json"
 
 
+def check_completion():
+    """Asks the kernel to complete code, as a frontend does."""
+    manager, client = start_new_kernel(kernel_name="xr")
+    try:
+        client.execute_interactive("library(jupyter.completion)", timeout=60)
+        code = "penguins |> transform(ratio = bill_len / bill_dep) |> subset(rat"
+        reply = client.complete(code, len(code), reply=True, timeout=30)["content"]
+        check("ratio" in reply["matches"], "a column made in a pipeline is completed")
+        code = "sapply(penguins, quantile, pro"
+        reply = client.complete(code, len(code), reply=True, timeout=30)["content"]
+        check("probs = " in reply["matches"], "arguments are completed through ...")
+        code = "sapply(penguins, quantile, probs = "
+        reply = client.inspect(code, len(code), reply=True, timeout=30)["content"]
+        check(
+            "probabilities" in reply.get("data", {}).get("text/plain", ""),
+            "an argument is described",
+        )
+    finally:
+        client.stop_channels()
+        manager.shutdown_kernel(now=True)
+
+
 def check_additional():
     listing_line = next(
         (l for l in listing.splitlines() if "@jupyter-widgets/jupyterlab-manager " in l), ""
@@ -171,6 +194,8 @@ def check_additional():
     check("enabled" in line and "OK" in line, "@r-jupyter/jupyterlab-progress is enabled")
     line = next((l for l in listing.splitlines() if "@r-jupyter/jupyterlab-run " in l), "")
     check("enabled" in line and "OK" in line, "@r-jupyter/jupyterlab-run is enabled")
+
+    check_completion()
 
     notebook, code, out = run_notebook("additional.ipynb")
 
