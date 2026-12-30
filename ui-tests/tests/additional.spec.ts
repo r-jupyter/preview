@@ -4,8 +4,8 @@ import * as path from 'path';
 
 /**
  * The notebook of the additional features, run as a user would, cell by
- * cell, in JupyterLab: widgets that R and the page both change, and an
- * htmlwidget. The additional environment only: PREVIEW_SET=additional.
+ * cell, in JupyterLab: widgets that R and the page both change, an
+ * htmlwidget, progress, links that run code, and code completion. The additional environment only: PREVIEW_SET=additional.
  */
 
 const NOTEBOOK = 'additional.ipynb';
@@ -175,4 +175,32 @@ test('the additional features', async ({ page, tmpPath }) => {
   await panel.locator('a[href^="x-r-run:"]').click();
   const directory = cell(page, await cellIndex(page, 'base::getwd()'));
   await expect(directory.locator('.jp-OutputArea-output')).toContainText('[1] "/');
+
+  // Completion: a column that the pipeline makes, which no variable has yet.
+  await run(page, 'library(jupyter.completion)');
+  await run(page, 'paint <- function(');
+  const typing = await cellIndex(page, '# Type here');
+  const editor = cell(page, typing).locator('.cm-content');
+  const completer = page.locator('.jp-Completer:visible');
+  const type = async (code: string) => {
+    await page.notebook.enterCellEditingMode(typing);
+    await page.keyboard.press('ControlOrMeta+A');
+    await page.keyboard.insertText(code);
+  };
+  await type('penguins |> transform(ratio = bill_len / bill_dep) |> subset(rat');
+  await page.keyboard.press('Tab');
+  await expect(completer.getByText('ratio')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(editor).toContainText('subset(ratio');
+
+  // What packages and notebooks register.
+  await type('paint(');
+  await page.keyboard.press('Tab');
+  await expect(completer.getByText('"steelblue"')).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  // The help of an argument that goes through `...`.
+  await type('sapply(penguins, quantile, probs = ');
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.locator('.jp-Tooltip')).toContainText('probabilities');
 });

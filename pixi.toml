@@ -57,6 +57,16 @@ pin = { cmd = "bash scripts/pin.sh", description = "Pin the current main branch 
 # preview, and the components of pins-additional.txt, with what they need.
 # `pixi run -e additional preview` opens additional.ipynb.
 [feature.additional.dependencies]
+# Building xeus-r: jupyter.completion needs 1.1.0, not released yet.
+cmake = "*"
+ninja = "*"
+make = "*"
+cxx-compiler = "*"
+xeus = ">=7.0.0"
+xeus-zmq = ">=5.0.0,<6"
+nlohmann_json = "*"
+r-cpp11 = "*"
+# What the packages need.
 jupyterlab_widgets = ">=3.0.15,<4"
 r-digest = "*"
 r-dplyr = "*"
