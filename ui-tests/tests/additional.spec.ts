@@ -146,4 +146,21 @@ test('the additional features', async ({ page, tmpPath }) => {
   await expect(
     table.frameLocator('iframe').getByText('Adelie').first()
   ).toBeVisible({ timeout: 30000 });
+
+  // Clickable code: a link that R made runs in a new cell, below.
+  await run(page, 'jupyter::setup("run")');
+  const link = (await run(page, 'run_link(')).locator('a[href^="x-r-run:"]');
+  await link.hover();
+  await expect(link).toHaveAttribute('title', /^Run in a new cell:/);
+  await link.click();
+  const summary = cell(page, await cellIndex(page, 'summary(penguins)'));
+  await expect(summary.locator('.jp-OutputArea-output')).toContainText('Adelie');
+
+  // And the code that an error says to run, in its panel.
+  const panel = (await run(page, 'open_project <- function(')).locator(
+    '.jp-RErrors'
+  );
+  await panel.locator('a[href^="x-r-run:"]').click();
+  const directory = cell(page, await cellIndex(page, 'base::getwd()'));
+  await expect(directory.locator('.jp-OutputArea-output')).toContainText('[1] "/');
 });

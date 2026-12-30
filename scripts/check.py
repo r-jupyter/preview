@@ -169,6 +169,8 @@ def check_additional():
         (l for l in listing.splitlines() if "@r-jupyter/jupyterlab-progress " in l), ""
     )
     check("enabled" in line and "OK" in line, "@r-jupyter/jupyterlab-progress is enabled")
+    line = next((l for l in listing.splitlines() if "@r-jupyter/jupyterlab-run " in l), "")
+    check("enabled" in line and "OK" in line, "@r-jupyter/jupyterlab-run is enabled")
 
     notebook, code, out = run_notebook("additional.ipynb")
 
@@ -213,6 +215,15 @@ def check_additional():
 
     # Without the extension's announcement, an htmlwidget says what it needs.
     check(bool(outputs(code, "DT::datatable(")), "an htmlwidget shows")
+
+    # Nor is there a link: no frontend said that it handles them.
+    link = "".join(
+        o.get("data", {}).get("text/html", "") for o in outputs(code, "run_link(")
+    )
+    check(
+        "<code>summary(penguins)</code>" in link and "<a" not in link,
+        "without the extension, run_link() shows the code",
+    )
     return out
 
 
