@@ -194,6 +194,10 @@ def check_additional():
     check("enabled" in line and "OK" in line, "@r-jupyter/jupyterlab-progress is enabled")
     line = next((l for l in listing.splitlines() if "@r-jupyter/jupyterlab-run " in l), "")
     check("enabled" in line and "OK" in line, "@r-jupyter/jupyterlab-run is enabled")
+    line = next(
+        (l for l in listing.splitlines() if "@r-jupyter/jupyterlab-completion " in l), ""
+    )
+    check("enabled" in line and "OK" in line, "@r-jupyter/jupyterlab-completion is enabled")
 
     check_completion()
 

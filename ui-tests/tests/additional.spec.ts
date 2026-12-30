@@ -203,4 +203,32 @@ test('the additional features', async ({ page, tmpPath }) => {
   await type('sapply(penguins, quantile, probs = ');
   await page.keyboard.press('Shift+Tab');
   await expect(page.locator('.jp-Tooltip')).toContainText('probabilities');
+
+  // At the prompt of browser(), which looks like a cell.
+  const stop = await cellIndex(page, 'report <- function(');
+  await page.notebook.selectCells(stop);
+  await page.keyboard.press('Control+Enter');
+  const debug = cell(page, stop);
+  // The box that waits: one that was answered stays for a while.
+  const prompt = debug.locator('.jp-r-Prompt:not(.jp-OutputArea-stdin-hiding)');
+  await expect(prompt.locator('.jp-OutputPrompt')).toHaveText('Browse[1]>');
+  await expect(prompt.locator('li')).toHaveText(['report()', 'heaviest()']);
+  await expect(prompt.locator('input')).toBeFocused();
+  await page.keyboard.type('max(birds$ra');
+  await page.keyboard.press('Tab');
+  const found = page.locator('.jp-r-PromptCompleter');
+  await expect(found.getByRole('option').first()).toContainText('ratio');
+  await page.keyboard.press('Enter');
+  await expect(prompt.locator('input')).toHaveValue('max(birds$ratio');
+  await page.keyboard.type(', na.rm = TRUE)');
+  await page.keyboard.press('Enter');
+  await expect(debug.locator('.jp-r-PromptAnswer pre')).toHaveText(
+    'max(birds$ratio, na.rm = TRUE)'
+  );
+  await expect(prompt.locator('input')).toHaveValue('');
+  await expect(prompt.locator('input')).toBeFocused();
+  await page.keyboard.type('c');
+  await page.keyboard.press('Enter');
+  await expect(debug.locator('.jp-InputPrompt')).toHaveText(/^\[\d+\]:$/);
+  await expect(debug.locator('.jp-OutputArea')).toContainText('Gentoo');
 });
