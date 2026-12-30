@@ -177,7 +177,7 @@ pixi run -e additional preview
 | htmlwidgets | [jupyter.htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets) | [jupyterlab-r-htmlwidget](https://github.com/r-jupyter/jupyterlab-r-htmlwidget) |
 | Cell progress | [jupyter.progress](https://github.com/r-jupyter/jupyter.progress) | [jupyterlab-r-progress](https://github.com/r-jupyter/jupyterlab-r-progress) |
 | Clickable code | [jupyter.run](https://github.com/r-jupyter/jupyter.run) | [jupyterlab-r-run](https://github.com/r-jupyter/jupyterlab-r-run) |
-| Code completion | [jupyter.completion](https://github.com/r-jupyter/jupyter.completion) | none needed |
+| Code completion | [jupyter.completion](https://github.com/r-jupyter/jupyter.completion) | [jupyterlab-r-completion](https://github.com/r-jupyter/jupyterlab-r-completion), for the prompt of `browser()` |
 
 jupyter.widgets has the widgets of ipywidgets, as R6 objects in sync with
 the page, and `interact()`, which makes controls for a function's arguments
@@ -194,7 +194,9 @@ links too, for the code that an error says to run.
 
 jupyter.completion completes code from what is in the R session: the columns of a
 pipeline, the arguments that go through `...`, the members of objects. Packages
-can complete the arguments of their own functions. It needs xeus-r and hera
+can complete the arguments of their own functions. With its extension, it also
+completes at the prompt of `browser()`, which shows as a cell, with the calls that led
+there. It needs xeus-r and hera
 1.1.0, which aren't released: this environment builds the kernel, which takes a
 few minutes more the first time. The core environment has the released ones.
 

@@ -15,8 +15,9 @@ r           r-jupyter/jupyter.widgets                   5047fdb10e16c5e18d218603
 r           r-jupyter/jupyter.htmlwidgets               4ab1c91b0e25d7140889520c9aaf6907e08876a7
 r           r-jupyter/jupyter.progress                  77c7dfb0d7e3c21cdf1f725da0caa32e450bd7ae
 r           r-jupyter/jupyter.run                       e2a8f118d45fbbc40dfc5a42d4bedc78087b9703
-r           r-jupyter/jupyter.completion                5125fe6d8d9dd16f2fcd8f8c90ba190f330f6f9c
+r           r-jupyter/jupyter.completion                99af03d99a424d0d365384cddb1760000101c2f8
 extension   r-jupyter/jupyterlab-r-htmlwidget           b6da5c0e3a3cbc1ee9ec13840091b65e8b482450
 extension   r-jupyter/jupyterlab-r-progress             487519796ba17d3d6f180fe01909bbe05fc078a6
 extension   r-jupyter/jupyterlab-r-run                  7e7735ac3688238a2f0650813c6a8987616b0fe1
 extension   r-jupyter/jupyterlab-r-errors               92e5ff838eb373359aed792078caf21a30275713
+extension   r-jupyter/jupyterlab-r-completion           2579d3e92d7318b1ad964d366ed9b8019298b468
