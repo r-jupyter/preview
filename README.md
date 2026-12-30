@@ -176,6 +176,7 @@ pixi run -e additional preview
 | Jupyter widgets | [jupyter.widgets](https://github.com/r-jupyter/jupyter.widgets) | [jupyterlab_widgets](https://github.com/jupyter-widgets/ipywidgets), as for Python |
 | htmlwidgets | [jupyter.htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets) | [jupyterlab-r-htmlwidget](https://github.com/r-jupyter/jupyterlab-r-htmlwidget) |
 | Cell progress | [jupyter.progress](https://github.com/r-jupyter/jupyter.progress) | [jupyterlab-r-progress](https://github.com/r-jupyter/jupyterlab-r-progress) |
+| Clickable code | [jupyter.run](https://github.com/r-jupyter/jupyter.run) | [jupyterlab-r-run](https://github.com/r-jupyter/jupyterlab-r-run) |
 
 jupyter.widgets has the widgets of ipywidgets, as R6 objects in sync with
 the page, and `interact()`, which makes controls for a function's arguments
@@ -185,6 +186,10 @@ handler: progress reported with progressr, or with cli and purrr through
 it, shows as a thin bar on the cell that runs, and nothing in its output. A
 long computation can also show as a notification, which says how it ended, and
 in the status bar.
+
+jupyter.run makes links of code in outputs: a click runs it in a new cell. Links of
+a saved or shared notebook only insert the cell. The panels of errors have such
+links too, for the code that an error says to run.
 
 ![Progress as a bar on the cell, as a notification and in the status bar](docs/progress.png)
 
@@ -237,7 +242,7 @@ runs it in JupyterLab, with [Playwright](https://playwright.dev), and checks
 what each feature shows there: what the frontend tells the kernel, the
 tables and HTML, the notifications, the status bar, also on a page opened later, and the error
 panel. With `-e additional`, both run `additional.ipynb`, and check the
-widgets, which R and the page both change, and an htmlwidget.
+widgets, which R and the page both change, an htmlwidget, and the links that run code.
 
 `pixi run media` takes the screenshots above again, the same way.
 

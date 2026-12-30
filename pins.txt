@@ -7,6 +7,6 @@
 # and the extensions of the last three.
 #
 # kind      repository                                  commit
-r           r-jupyter/jupyter                           8c4e019832e8ee0f2eabc1c3cfeafa1a8850568c
+r           r-jupyter/jupyter                           b292050dfa62324d640354903730665a0c2046b1
 extension   r-jupyter/jupyterlab-r-display              1afa1cd5e30c624fbba11ee22a117144eb7d1a7b
 extension   r-jupyter/jupyterlab-r                      ce0afbe3bd9e4b38dd8aacfe56519e3d59f4a96a
