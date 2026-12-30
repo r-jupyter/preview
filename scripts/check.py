@@ -224,6 +224,15 @@ def check_additional():
         "<code>summary(penguins)</code>" in link and "<a" not in link,
         "without the extension, run_link() shows the code",
     )
+    message = "".join(
+        o.get("text", "")
+        for o in outputs(code, "cli::cli_inform(")
+        if o["output_type"] == "stream"
+    )
+    check(
+        "`nrow(penguins)`" in message and "\x1b]" not in message,
+        "a message of cli is saved as text, without links",
+    )
     return out
 
 
