@@ -156,6 +156,18 @@ test('the additional features', async ({ page, tmpPath }) => {
   const summary = cell(page, await cellIndex(page, 'summary(penguins)'));
   await expect(summary.locator('.jp-OutputArea-output')).toContainText('Adelie');
 
+  // The code in a message of cli, by its text or as it is.
+  const message = await run(page, 'cli::cli_inform(');
+  const species = message.locator('a', { hasText: 'species' }).last();
+  await species.hover();
+  await expect(species).toHaveAttribute(
+    'title',
+    'Run in a new cell:\nlevels(penguins$species)'
+  );
+  await message.locator('a', { hasText: 'nrow(penguins)' }).click();
+  const count = cell(page, await cellIndex(page, 'nrow(penguins)'));
+  await expect(count.locator('.jp-OutputArea-output')).toContainText('[1] 344');
+
   // And the code that an error says to run, in its panel.
   const panel = (await run(page, 'open_project <- function(')).locator(
     '.jp-RErrors'
