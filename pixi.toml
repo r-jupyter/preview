@@ -13,6 +13,7 @@ r-hera = ">=1.0.0,<2"
 "r-jupyter.errors" = ">=0.1.0,<0.2"
 "r-jupyter.notifications" = ">=0.1.0,<0.2"
 "r-jupyter.statusbar" = ">=0.1.0,<0.2"
+jupyterlab-r-display = ">=0.1.0,<0.2"
 jupyterlab-r-errors = ">=0.1.0,<0.2"
 jupyterlab-r-notifications = ">=0.1.0,<0.2"
 jupyterlab-r-statusbar = ">=0.1.0,<0.2"
@@ -66,7 +67,11 @@ xeus = ">=7.0.0"
 xeus-zmq = ">=5.0.0,<6"
 nlohmann_json = "*"
 r-cpp11 = "*"
-# What the packages need.
+# The additional packages and extensions that are released. The others are in
+# pins-additional.txt.
+"r-jupyter.progress" = ">=0.1.0,<0.2"
+jupyterlab-r-progress = ">=0.1.0,<0.2"
+# What the packages and additional.ipynb need.
 jupyterlab_widgets = ">=3.0.15,<4"
 r-digest = "*"
 r-dplyr = "*"
