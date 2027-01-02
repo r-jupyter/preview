@@ -69,13 +69,14 @@ test('the preview notebook', async ({ page, tmpPath }) => {
   await expect(attached.locator('.r-jupyter-report')).toBeVisible();
   for (const feature of FEATURES) {
     await expect(attached.locator('.r-jupyter-report')).toContainText(
-      `✔ ${feature}`
+      // The mark can be followed by a character that asks for text, not an emoji.
+      new RegExp(`✔\\uFE0E? ${feature}`)
     );
   }
   const sitrep = await run(page, 'jupyter_sitrep()');
   for (const feature of FEATURES) {
     await expect(sitrep.locator('.r-jupyter-report')).toContainText(
-      `✔ ${feature}: `
+      new RegExp(`✔\\uFE0E? ${feature}: `)
     );
   }
   await expect(
@@ -138,4 +139,9 @@ test('the preview notebook', async ({ page, tmpPath }) => {
   await expect(error.locator('.jp-RErrors')).toContainText(
     "Can't import the people."
   );
+  // Its backtrace opens with a click.
+  const frames = error.locator('.jp-RErrors-frame');
+  await expect(frames.filter({ visible: true })).toHaveCount(0);
+  await error.locator('.jp-RErrors-toggle').click();
+  await expect(frames.filter({ visible: true }).first()).toBeVisible();
 });

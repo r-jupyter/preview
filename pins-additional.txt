@@ -2,11 +2,8 @@
 # with extensions of their own. `pixi run -e additional ...` installs them
 # after pins.txt, in this order, at these commits.
 #
-# jupyter.progress and jupyterlab-r-progress are released: they come from
-# conda-forge (pixi.toml).
-#
-# jupyterlab-r-errors is released, and comes from conda-forge in the core
-# environment. The links in its panels aren't, so it is here until 0.2.0.
+# jupyter.progress, jupyter.run and their extensions are released: they come
+# from conda-forge (pixi.toml).
 #
 # The kernel and hera are those of their main branches here, installed over the
 # released ones: jupyter.completion needs their 1.1.0, not released yet.
@@ -16,9 +13,6 @@ kernel      jupyter-xeus/xeus-r                         236aded82f167bccee2e98a9
 r           r-jupyter/hera                              583427dba5592c4c8a5f2c2936b89ed6d269b370
 r           r-jupyter/jupyter.widgets                   5047fdb10e16c5e18d2186038e1c3a14abecd688
 r           r-jupyter/jupyter.htmlwidgets               4ab1c91b0e25d7140889520c9aaf6907e08876a7
-r           r-jupyter/jupyter.run                       e2a8f118d45fbbc40dfc5a42d4bedc78087b9703
 r           r-jupyter/jupyter.completion                99af03d99a424d0d365384cddb1760000101c2f8
 extension   r-jupyter/jupyterlab-r-htmlwidget           b6da5c0e3a3cbc1ee9ec13840091b65e8b482450
-extension   r-jupyter/jupyterlab-r-run                  7e7735ac3688238a2f0650813c6a8987616b0fe1
-extension   r-jupyter/jupyterlab-r-errors               92e5ff838eb373359aed792078caf21a30275713
 extension   r-jupyter/jupyterlab-r-completion           2579d3e92d7318b1ad964d366ed9b8019298b468

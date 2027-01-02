@@ -173,6 +173,7 @@ test('@media the preview notebook', async ({ page, tmpPath }) => {
   // An error.
   const error = await run(page, 'check_age <- function');
   await expect(error.locator('.jp-RErrors')).toBeVisible();
+  await error.locator('.jp-RErrors-toggle').click();
   await error.scrollIntoViewIfNeeded();
   await page.waitForTimeout(300);
   await error.screenshot({ path: path.join(DOCS, 'error.png') });

@@ -151,7 +151,8 @@ The status items are outlined in orange in these screenshots only.
 
 ### Errors
 
-An R error shows as a panel, with its chained causes and the backtrace:
+An R error shows as a panel, with its chained causes. The backtrace opens with a
+click, as here:
 
 ![An R error with its cause and backtrace](docs/error.png)
 
