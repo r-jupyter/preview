@@ -69,13 +69,14 @@ test('the preview notebook', async ({ page, tmpPath }) => {
   await expect(attached.locator('.r-jupyter-report')).toBeVisible();
   for (const feature of FEATURES) {
     await expect(attached.locator('.r-jupyter-report')).toContainText(
-      `✔ ${feature}`
+      // The mark can be followed by a character that asks for text, not an emoji.
+      new RegExp(`✔\\uFE0E? ${feature}`)
     );
   }
   const sitrep = await run(page, 'jupyter_sitrep()');
   for (const feature of FEATURES) {
     await expect(sitrep.locator('.r-jupyter-report')).toContainText(
-      `✔ ${feature}: `
+      new RegExp(`✔\\uFE0E? ${feature}: `)
     );
   }
   await expect(
