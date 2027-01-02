@@ -221,9 +221,10 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_server_terminals-0.5.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-4.7.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-display-0.1.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-errors-0.1.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-errors-0.2.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-notifications-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-progress-0.1.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-run-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-statusbar-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_pygments-0.3.0-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_server-2.29.0-pyh5ded981_0.conda
@@ -282,6 +283,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.errors-0.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.notifications-0.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.progress-0.1.0-hc364b38_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.run-0.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.statusbar-0.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-knitr-1.52-r46hacb3a79_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-labeling-0.4.3-r46hacb3a79_3.conda
@@ -385,9 +387,10 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_server_terminals-0.5.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-4.7.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-display-0.1.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-errors-0.1.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-errors-0.2.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-notifications-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-progress-0.1.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-run-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-statusbar-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_pygments-0.3.0-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_server-2.29.0-pyh5ded981_0.conda
@@ -445,6 +448,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.errors-0.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.notifications-0.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.progress-0.1.0-hc364b38_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.run-0.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.statusbar-0.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-knitr-1.52-r46hacb3a79_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-labeling-0.4.3-r46hacb3a79_3.conda
@@ -703,9 +707,10 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_server_terminals-0.5.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-4.7.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-display-0.1.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-errors-0.1.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-errors-0.2.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-notifications-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-progress-0.1.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-run-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-statusbar-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_pygments-0.3.0-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_server-2.29.0-pyh5ded981_0.conda
@@ -763,6 +768,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.errors-0.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.notifications-0.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.progress-0.1.0-hc364b38_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.run-0.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.statusbar-0.1.0-hc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-knitr-1.52-r46hacb3a79_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/r-labeling-0.4.3-r46hacb3a79_3.conda
@@ -1130,7 +1136,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_server_terminals-0.5.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-4.7.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-display-0.1.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-errors-0.1.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-errors-0.2.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-notifications-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-statusbar-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_pygments-0.3.0-pyhd8ed1ab_2.conda
@@ -1256,7 +1262,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_server_terminals-0.5.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-4.7.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-display-0.1.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-errors-0.1.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-errors-0.2.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-notifications-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-statusbar-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_pygments-0.3.0-pyhd8ed1ab_2.conda
@@ -1501,7 +1507,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_server_terminals-0.5.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-4.7.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-display-0.1.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-errors-0.1.0-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-errors-0.2.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-notifications-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-statusbar-0.1.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab_pygments-0.3.0-pyhd8ed1ab_2.conda
@@ -5039,9 +5045,9 @@ packages:
   run_exports: {}
   size: 28066
   timestamp: 1798708215828
-- conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-errors-0.1.0-pyh5ded981_0.conda
-  sha256: 4efb0122358d603df0d64183f4943c6286a8634f0ba42ba7bcb5ba1d5fc810e3
-  md5: ebe0717a3a3a01dea752b2e6b1165e5b
+- conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-errors-0.2.0-pyh5ded981_0.conda
+  sha256: 8179b13ec2c2134bbd1e87800e52f9420eba55fa067a77beb9b7d984534721dc
+  md5: b5641fb5389b1c8c2d9c39cab973895c
   depends:
   - python >=3.11
   - xeus-r >=1.0.0
@@ -5049,9 +5055,10 @@ packages:
   constrains:
   - jupyterlab >=4.0.0,<5
   license: BSD-3-Clause
+  license_family: BSD
   run_exports: {}
-  size: 27639
-  timestamp: 1798413705891
+  size: 34235
+  timestamp: 1798809727597
 - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-notifications-0.1.0-pyh5ded981_0.conda
   sha256: 531782c915066c6ea8e65aff95a4d98d4f39bbc208b2fe916b0661e307e0973a
   md5: 641fcf20772b646494b1d070f8bcc3c8
@@ -5078,6 +5085,20 @@ packages:
   run_exports: {}
   size: 28248
   timestamp: 1798728473706
+- conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-run-0.1.0-pyh5ded981_0.conda
+  sha256: 1d59154da59f81e3bca70b38a582928ec4c5c4fc34fdf3463a17c364889364e6
+  md5: 9a574e5f5c67c449ca1fc70215e33ef9
+  depends:
+  - python >=3.11
+  - xeus-r >=1.0.0
+  - python
+  constrains:
+  - jupyterlab >=4.0.0,<5
+  license: BSD-3-Clause
+  license_family: BSD
+  run_exports: {}
+  size: 25056
+  timestamp: 1798834196584
 - conda: https://conda.anaconda.org/conda-forge/noarch/jupyterlab-r-statusbar-0.1.0-pyh5ded981_0.conda
   sha256: ab31e3521c9903000b152ecd7d34c9c5f4b3f1229bb4a1f9f6c60596515948e0
   md5: 2897fe4e6c423bfa4ab8cbbff157591d
@@ -5898,6 +5919,20 @@ packages:
   run_exports: {}
   size: 118128
   timestamp: 1798728639655
+- conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.run-0.1.0-hc364b38_0.conda
+  sha256: b7711ab498b04a45e8273a727b2cca112de75e06151f81662623c42b1a65519e
+  md5: b2f92c17578af437135e298f72370733
+  depends:
+  - r-base >=4.6
+  - r-cli
+  - r-hera >=1.0.0
+  - r-rlang
+  - r-base >=4.6,<4.7.0a0
+  license: MIT
+  license_family: MIT
+  run_exports: {}
+  size: 70875
+  timestamp: 1798834032858
 - conda: https://conda.anaconda.org/conda-forge/noarch/r-jupyter.statusbar-0.1.0-hc364b38_0.conda
   sha256: d5f4408154d148e3ab87c775b9dec1ac86dc1ef2b7d85f532124735bfb1c5fe8
   md5: 6f3af9487651f5eb2b8a0728b84f394c

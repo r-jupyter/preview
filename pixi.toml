@@ -14,7 +14,7 @@ r-hera = ">=1.0.0,<2"
 "r-jupyter.notifications" = ">=0.1.0,<0.2"
 "r-jupyter.statusbar" = ">=0.1.0,<0.2"
 jupyterlab-r-display = ">=0.1.0,<0.2"
-jupyterlab-r-errors = ">=0.1.0,<0.2"
+jupyterlab-r-errors = ">=0.2.0,<0.3"
 jupyterlab-r-notifications = ">=0.1.0,<0.2"
 jupyterlab-r-statusbar = ">=0.1.0,<0.2"
 # R, and the packages that jupyter imports and preview.ipynb uses.
@@ -70,7 +70,9 @@ r-cpp11 = "*"
 # The additional packages and extensions that are released. The others are in
 # pins-additional.txt.
 "r-jupyter.progress" = ">=0.1.0,<0.2"
+"r-jupyter.run" = ">=0.1.0,<0.2"
 jupyterlab-r-progress = ">=0.1.0,<0.2"
+jupyterlab-r-run = ">=0.1.0,<0.2"
 # What the packages and additional.ipynb need.
 jupyterlab_widgets = ">=3.0.15,<4"
 r-digest = "*"

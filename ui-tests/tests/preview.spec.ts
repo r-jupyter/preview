@@ -138,4 +138,9 @@ test('the preview notebook', async ({ page, tmpPath }) => {
   await expect(error.locator('.jp-RErrors')).toContainText(
     "Can't import the people."
   );
+  // Its backtrace opens with a click.
+  const frames = error.locator('.jp-RErrors-frame');
+  await expect(frames.filter({ visible: true })).toHaveCount(0);
+  await error.locator('.jp-RErrors-toggle').click();
+  await expect(frames.filter({ visible: true }).first()).toBeVisible();
 });
